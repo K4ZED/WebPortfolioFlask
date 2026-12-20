@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penerjemah Abjad BISINDO</title>
+  <meta name="description" content="Peragakan huruf jari BISINDO di depan kamera, hurufnya terbaca langsung di browser.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="gaya.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="kepala">
+    <div class="kepala-isi">
+      <h1>Penerjemah Abjad BISINDO</h1>
+      <p class="pengantar">Peragakan huruf jari BISINDO di depan kamera. Hurufnya terbaca langsung dan disusun jadi teks.</p>
+    </div>
+    <nav aria-label="Bagian halaman">
+      <ul>
+        <li><a href="#cara-pakai">Cara pakai</a></li>
+        <li><a href="#batasan">Batasan</a></li>
+        <li><a href="#cara-kerja">Cara kerja</a></li>
+        <li><a href="#rekam">Rekam data uji</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="alat" aria-label="Penerjemah">
+      <div class="panggung">
+        <video id="video" playsinline muted width="640" height="480"></video>
+        <canvas id="kanvas" width="640" height="480" aria-hidden="true"></canvas>
+        <div id="layar" class="layar" data-keadaan="diam">
+          <p id="layar-judul" class="layar-judul">Kamera belum menyala</p>
+          <p id="layar-isi" class="layar-isi">Gambar kamera diolah di browser ini dan tidak dikirim ke mana pun.</p>
+          <button id="tombol-kamera" class="tombol tombol-utama" type="button">Nyalakan kamera</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="bacaan">
+          <p class="label">Huruf terbaca</p>
+          <p id="huruf" class="huruf redup">?</p>
+          <div class="tahan" role="progressbar" aria-label="Lama huruf ditahan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="tahan-isi" class="tahan-isi"></div>
+          </div>
+          <p id="petunjuk" class="petunjuk">Nyalakan kamera untuk mulai.</p>
+        </div>
+
+        <div class="kandidat">
+          <p class="label">Tiga tebakan teratas</p>
+          <ol id="kandidat" class="daftar-kandidat">
+            <li class="kosong">Belum ada tebakan.</li>
+          </ol>
+        </div>
+
+        <div class="teks">
+          <p class="label" id="label-teks">Teks</p>
+          <output id="teks" class="teks-isi kosong" aria-labelledby="label-teks" aria-live="polite">Huruf yang ditahan akan muncul di sini.</output>
+          <div class="baris-tombol">
+            <button id="tombol-spasi" class="tombol" type="button">Spasi</button>
+            <button id="tombol-hapus" class="tombol" type="button" disabled>Hapus huruf</button>
+            <button id="tombol-bersih" class="tombol" type="button" disabled>Bersihkan</button>
+            <button id="tombol-salin" class="tombol" type="button" disabled>Salin teks</button>
+          </div>
+          <p id="kabar-salin" class="kabar" aria-live="polite"></p>
+        </div>
+
+        <button id="tombol-matikan" class="tombol tombol-matikan" type="button" hidden>Matikan kamera</button>
+      </div>
+    </section>
+
+    <div class="catatan">
+      <section id="cara-pakai">
+        <h2>Cara pakai</h2>
+        <ol>
+          <li>Nyalakan kamera, lalu atur jarak sampai kedua tangan terlihat.</li>
+          <li>Peragakan satu huruf dan tahan diam sekitar satu detik, sampai garis di bawah huruf penuh. Huruf itu masuk ke teks.</li>
+          <li>Untuk mengetik huruf yang sama dua kali, turunkan tangan sebentar lalu peragakan lagi.</li>
+          <li>Spasi dan Hapus huruf ada di bawah teks.</li>
+        </ol>
+      </section>
+
+      <section id="batasan">
+        <h2>Batasan</h2>
+        <ul>
+          <li>Model diuji pada foto dua orang yang tidak dipakai saat melatih. Dari foto yang tangannya terdeteksi, tebakan benar 69% untuk orang pertama dan 75% untuk orang kedua. Akurasi lewat kamera langsung belum diukur.</li>
+          <li>X paling sering salah. Dua telunjuk yang bersilang saling menutupi, sehingga pengenal tangan sering hanya menemukan satu tangan.</li>
+          <li>J dan R disebut sebagai huruf bergerak dalam <a href="https://ojs.uajy.ac.id/index.php/jbi/article/view/12013/4269">penelitian BISINDO ini</a>. Model hanya melihat satu bingkai, tanpa gerakan.</li>
+          <li>Data latih hanya berisi beberapa orang, jadi tangan, latar, dan cahaya yang berbeda bisa menurunkan akurasi.</li>
+        </ul>
+      </section>
+
+      <section id="cara-kerja">
+        <h2>Cara kerja</h2>
+        <ul>
+          <li>MediaPipe Hand Landmarker menemukan 21 titik pada tiap tangan di setiap bingkai video.</li>
+          <li>Titik itu diubah menjadi 368 angka: posisi jari terhadap pergelangan, sudut tiap sendi, jarak antarujung jari, dan letak satu tangan terhadap tangan lainnya.</li>
+          <li>Jaringan saraf kecil (MLP) dan regresi logistik masing-masing menebak huruf, lalu peluangnya dirata-rata. Tebakan 8 bingkai terakhir juga dirata-rata supaya huruf tidak berkedip.</li>
+          <li>Semuanya berjalan di browser. Tidak ada server dan tidak ada video yang diunggah.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section id="rekam" class="rekam">
+      <details>
+        <summary><h2>Rekam data uji</h2></summary>
+        <div class="rekam-isi">
+          <p>Untuk menguji model pada orang baru. Pilih huruf, peragakan, lalu tekan Rekam. Halaman menyimpan 30 bingkai titik tangan, bukan gambar, lalu pindah ke huruf berikutnya. Hasilnya diunduh sebagai CSV dengan kolom yang sama seperti data latih.</p>
+          <div class="rekam-isian">
+            <div class="isian">
+              <label for="rekam-huruf">Huruf</label>
+              <select id="rekam-huruf"></select>
+            </div>
+            <div class="isian">
+              <label for="rekam-kode">Kode orang</label>
+              <input id="rekam-kode" type="text" value="kamera" maxlength="20" autocomplete="off" spellcheck="false" aria-describedby="rekam-kode-ket">
+              <p id="rekam-kode-ket" class="ket">Huruf dan angka saja, untuk membedakan orang.</p>
+            </div>
+            <button id="tombol-rekam" class="tombol tombol-utama" type="button" disabled>Rekam 30 bingkai</button>
+          </div>
+          <p id="rekam-status" class="kabar" aria-live="polite">Nyalakan kamera dulu untuk merekam.</p>
+          <p id="rekam-ringkas" class="rekam-ringkas">Belum ada rekaman.</p>
+          <div class="baris-tombol">
+            <button id="tombol-unduh" class="tombol" type="button" disabled>Unduh CSV</button>
+            <button id="tombol-buang" class="tombol" type="button" disabled>Hapus rekaman</button>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="kaki">
+    <p>Data latih: <a href="https://data.mendeley.com/datasets/4xnkvr88tk/1">BISINDO DATASET</a> oleh Arya Raden dan Muhammad Asshafi (Universitas Negeri Malang), Mendeley Data, doi:10.17632/4xnkvr88tk.1, lisensi <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p>Pengenal tangan: <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker">MediaPipe Hand Landmarker</a>. Dibuat oleh <a href="https://kenzaathallah.cv">kenzaathallah.cv</a>.</p>
+  </footer>
+</body>
+</html>

@@ -4,22 +4,23 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kenza Athallah | Portfolio</title>
-  <meta name="description" content="Portfolio of Kenza Athallah: AI Specialist, Systems Engineer, Fullstack Developer and Data Analyst." />
+  <meta name="description" content="Portfolio of Kenza Athallah: AI Specialist and Data Science student building machine learning, computer vision and LLM projects, plus fullstack apps and data analysis." />
   <meta name="theme-color" content="#08080a" />
+  <link rel="canonical" href="{{ site_url }}/" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://portfolio-kazed.my.id/" />
+  <meta property="og:url" content="{{ site_url }}/" />
   <meta property="og:title" content="Kenza Athallah | Portfolio" />
   <meta property="og:description" content="AI Specialist · Systems Engineer · Fullstack Developer · Data Analyst" />
-  <meta property="og:image" content="https://portfolio-kazed.my.id/static/img/Ken.png" />
+  <meta property="og:image" content="{{ site_url }}/static/img/Ken.png" />
   <meta property="og:locale" content="en_US" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Kenza Athallah | Portfolio" />
   <meta name="twitter:description" content="AI Specialist · Systems Engineer · Fullstack Developer · Data Analyst" />
-  <meta name="twitter:image" content="https://portfolio-kazed.my.id/static/img/Ken.png" />
+  <meta name="twitter:image" content="{{ site_url }}/static/img/Ken.png" />
 
   <link rel="icon" type="image/jpeg" href="{{ url_for('static', filename='img/favicon-64.jpg') }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -457,7 +458,7 @@
     }
     .venture:hover .venture__name { color: var(--accent); }
     .venture__blurb { margin-top: 0.5rem; max-width: 42ch; color: var(--muted); }
-    .venture__meta { flex: none; text-align: right; max-width: 45%; }
+    .venture__meta { flex: 0 1 auto; text-align: right; max-width: 45%; } /* may shrink to its longest word on narrow phones */
     .venture__tech, .venture__tag {
       font-size: var(--fs-eyebrow); line-height: var(--lh-eyebrow);
       text-transform: uppercase; letter-spacing: 0.18em;
@@ -479,6 +480,34 @@
     }
     .more-btn span { color: var(--accent); }
     .more-btn:hover, .more-btn:focus-visible { border-color: var(--accent); color: var(--accent); }
+
+    /* ───────────── Featured projects (tabs) ───────────── */
+    .featured__tabs { display: flex; flex-wrap: wrap; gap: 0.625rem; margin: 1.5rem 0 4rem; }
+    .featured__tab {
+      padding: 0.75rem 1.25rem; border: 1px solid var(--line-strong); border-radius: 9999px;
+      font-size: var(--fs-eyebrow); line-height: var(--lh-eyebrow); font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted); background: transparent; cursor: pointer;
+      transition: border-color 340ms var(--out), color 340ms var(--out), background-color 340ms var(--out);
+    }
+    .featured__tab:hover, .featured__tab:focus-visible { color: var(--foreground); border-color: var(--foreground); }
+    .featured__tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--background); }
+    .featured__panel[hidden] { display: none; }
+    .featured__panel:focus { outline: none; }
+    .featured__panel.is-entering { animation: featured-in 560ms var(--expo) both; }
+    @keyframes featured-in { from { opacity: 0; transform: translate3d(0, 24px, 0); } to { opacity: 1; transform: none; } }
+    .featured__links { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
+    @media (prefers-reduced-motion: reduce) { .featured__panel.is-entering { animation: none; } }
+
+    /* Tap targets: every control gives at least 44px to press. In px on purpose, because the
+       root font size shrinks on mid-size screens. Nav links keep their small look and get an
+       invisible hit area; footer links get real height on touch-sized screens. */
+    .featured__tab, .more-btn { min-height: 44px; }
+    .burger { width: 44px; height: 44px; }
+    .nav-link::before { content: ""; position: absolute; inset: -16px -12px; }
+    @media (pointer: coarse), (max-width: 1024px) {
+      .footer-bar__social ul { gap: 0; }
+      .social-link { min-height: 44px; }
+    }
 
     /* ───────────── 7) Impact ───────────── */
     .impact .heading { margin-top: 1.5rem; }
@@ -646,6 +675,31 @@
     .contact { padding-top: var(--section); padding-inline: var(--gutter); }
     .contact .heading { max-width: 18ch; font-size: var(--fs-h1); }
     @media (min-width: 640px) { .contact .heading { font-size: var(--fs-display); } }
+    .contact__top { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.75rem; }
+
+    /* Rotating headline. All phrases share one grid cell, so the heading is as tall as the longest
+       phrase and nothing below it moves when the phrase changes. The phrase that comes in slides up
+       from below, the one that leaves slides up and out, the same motion as the other headings. */
+    .rotator { display: grid; }
+    .rotator__item {
+      grid-area: 1 / 1; display: block; overflow: hidden;
+      padding: 0.1em 0.04em; margin: -0.1em -0.04em;
+    }
+    .rotator__text { display: block; transform: translate3d(0, 110%, 0); opacity: 0; }
+    .rotator__item.is-in .rotator__text { animation: rotator-in 900ms var(--expo) both; }
+    .rotator__item.is-out .rotator__text { animation: rotator-out 700ms var(--expo) both; }
+    .rotator__item.is-static .rotator__text { transform: none; opacity: 1; }
+    @keyframes rotator-in { from { transform: translate3d(0, 110%, 0); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes rotator-out { from { transform: none; opacity: 1; } to { transform: translate3d(0, -110%, 0); opacity: 0; } }
+    .rotator__toggle {
+      min-height: 44px; padding: 0 0.25rem;
+      font-size: var(--fs-eyebrow); line-height: var(--lh-eyebrow); font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted);
+      transition: color 340ms var(--out);
+    }
+    .rotator__toggle:hover, .rotator__toggle:focus-visible { color: var(--foreground); }
+    .rotator__toggle:active { color: var(--accent); }
+    .rotator__toggle[hidden] { display: none; }
     .contact__body { margin-top: 2rem; max-width: 44ch; font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--muted); }
     .contact__mail-wrap { margin-top: 3rem; }
     .contact__mail {
@@ -660,7 +714,6 @@
 
     .footer-bar {
       margin-top: var(--section); border-top: 1px solid var(--line); padding: 3rem 0;
-      padding-bottom: 7rem; /* clears the floating chat button */
       display: grid; grid-template-columns: 1fr; gap: 2.5rem;
     }
     @media (min-width: 1024px) {
@@ -690,115 +743,6 @@
       text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted);
     }
 
-    /* ───────────── Chat widget (Byte) ───────────── */
-    .chat { position: fixed; right: var(--gutter); bottom: var(--gutter); z-index: 60; }
-    .chat__toggle {
-      position: relative;
-      display: grid; place-items: center;
-      width: 3.5rem; height: 3.5rem; border-radius: 9999px;
-      background: var(--accent); color: var(--background);
-      box-shadow: 0 0.75rem 2rem -0.5rem rgba(255, 59, 29, 0.45);
-      opacity: 0; transform: translate3d(0, 16px, 0) scale(0.9);
-      transition: opacity 520ms var(--expo), transform 520ms var(--expo), background-color 340ms var(--out);
-    }
-    .chat.in-view .chat__toggle { opacity: 1; transform: none; }
-    .chat__toggle:hover { background: var(--accent-2); }
-    .chat__toggle svg { width: 1.375rem; height: 1.375rem; grid-area: 1 / 1; transition: opacity 260ms var(--out), transform 420ms var(--expo); }
-    .chat__toggle .i-close { opacity: 0; transform: rotate(-90deg) scale(0.6); }
-    .chat.is-open .chat__toggle .i-chat { opacity: 0; transform: rotate(90deg) scale(0.6); }
-    .chat.is-open .chat__toggle .i-close { opacity: 1; transform: none; }
-    .chat-hidden .chat { opacity: 0; pointer-events: none; }
-
-    .chat__panel {
-      position: absolute; right: 0; bottom: calc(100% + 1rem);
-      width: min(24rem, calc(100vw - 2 * var(--gutter)));
-      height: min(34rem, calc(100svh - 9rem));
-      display: flex; flex-direction: column;
-      background: var(--surface); border: 1px solid var(--line-strong); border-radius: 0.25rem;
-      box-shadow: 0 2rem 4rem -1rem rgba(0, 0, 0, 0.7);
-      transform-origin: bottom right;
-      opacity: 0; visibility: hidden; transform: translate3d(0, 1rem, 0) scale(0.98);
-      transition: opacity 450ms var(--expo), transform 450ms var(--expo), visibility 0s linear 450ms;
-    }
-    .chat.is-open .chat__panel {
-      opacity: 1; visibility: visible; transform: none;
-      transition: opacity 450ms var(--expo), transform 450ms var(--expo), visibility 0s;
-    }
-    .chat__head {
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-      padding: 1rem 1.25rem; border-bottom: 1px solid var(--line);
-    }
-    .chat__who { display: flex; align-items: center; gap: 0.75rem; }
-    .chat__avatar {
-      display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 9999px;
-      border: 1px solid var(--line-strong);
-      font-family: var(--font-display); font-size: 1.125rem; color: var(--accent);
-    }
-    .chat__title { font-family: var(--font-display); font-size: 1.375rem; line-height: 1; text-transform: uppercase; letter-spacing: -0.01em; }
-    .chat__sub {
-      margin-top: 0.25rem; display: flex; align-items: center; gap: 0.5rem;
-      font-size: 0.6875rem; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted);
-    }
-    .chat__sub::before { content: ""; width: 0.375rem; height: 0.375rem; border-radius: 9999px; background: var(--accent); }
-    .chat__close {
-      display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 9999px;
-      color: var(--muted); transition: color 340ms var(--out), background-color 340ms var(--out);
-    }
-    .chat__close:hover, .chat__close:focus-visible { color: var(--foreground); background: var(--surface-2); }
-    .chat__close svg { width: 1rem; height: 1rem; }
-    .chat__msgs {
-      flex: 1; overflow-y: auto; padding: 1.25rem;
-      display: flex; flex-direction: column; gap: 0.625rem;
-      scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent;
-    }
-    .chat__msg {
-      max-width: 85%; padding: 0.625rem 0.875rem; border-radius: 0.875rem;
-      font-size: 0.9375rem; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere;
-      animation: msg-in 420ms var(--expo) both;
-    }
-    .chat__msg--bot { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--line); border-bottom-left-radius: 0.25rem; }
-    .chat__msg--user { align-self: flex-end; background: var(--accent); color: var(--background); font-weight: 500; border-bottom-right-radius: 0.25rem; }
-    @keyframes msg-in { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; transform: none; } }
-    .chat__msg--bot a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
-    .chat__msg--bot a:hover { color: var(--accent-2); }
-    .chat__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; animation: msg-in 420ms var(--expo) both; }
-    .chat__chip {
-      padding: 0.4375rem 0.875rem; border-radius: 9999px;
-      border: 1px solid var(--line-strong); background: transparent;
-      font-size: 0.8125rem; line-height: 1.2; font-weight: 500; color: var(--foreground);
-      transition: border-color 340ms var(--out), color 340ms var(--out), background-color 340ms var(--out);
-    }
-    .chat__chip:hover, .chat__chip:focus-visible { border-color: var(--accent); color: var(--accent); }
-    .chat__typing {
-      align-self: flex-start; display: flex; gap: 0.3rem; padding: 0.875rem;
-      background: var(--surface-2); border: 1px solid var(--line); border-radius: 0.875rem; border-bottom-left-radius: 0.25rem;
-    }
-    .chat__typing span { width: 0.375rem; height: 0.375rem; border-radius: 9999px; background: var(--muted); animation: dot 1.1s var(--out) infinite; }
-    .chat__typing span:nth-child(2) { animation-delay: 0.15s; }
-    .chat__typing span:nth-child(3) { animation-delay: 0.3s; }
-    @keyframes dot { 0%, 60%, 100% { opacity: 0.35; transform: none; } 30% { opacity: 1; transform: translateY(-3px); background: var(--accent); } }
-    .chat__form { display: flex; gap: 0.5rem; padding: 0.875rem; border-top: 1px solid var(--line); }
-    .chat__input {
-      flex: 1; min-width: 0; padding: 0.75rem 1rem; border-radius: 9999px;
-      background: var(--background); border: 1px solid var(--line);
-      font-size: 0.9375rem; color: var(--foreground);
-      transition: border-color 340ms var(--out);
-    }
-    .chat__input::placeholder { color: var(--muted); }
-    .chat__input:focus { outline: none; border-color: var(--accent); }
-    .chat__send {
-      flex: none; display: grid; place-items: center; width: 2.875rem; height: 2.875rem; border-radius: 9999px;
-      background: var(--accent); color: var(--background);
-      transition: background-color 340ms var(--out), opacity 200ms var(--out);
-    }
-    .chat__send:hover { background: var(--accent-2); }
-    .chat__send:disabled { opacity: 0.5; cursor: default; }
-    .chat__send svg { width: 1.125rem; height: 1.125rem; }
-    @media (max-width: 640px) {
-      .chat__toggle { width: 3.25rem; height: 3.25rem; }
-      .chat__msg, .chat__input { font-size: 16px; } /* no iOS zoom on focus */
-    }
-
     :focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
 
     /* ───────────── Reduced motion ───────────── */
@@ -806,11 +750,12 @@
       .preloader { display: none; }
       .marquee__track { animation: none; }
       .split-unit, .hero__line .ch, .fade-up, .voices__text .word,
-      .voices__figure-wrap .liquid, .hero__cue, .chat__toggle {
+      .voices__figure-wrap .liquid, .hero__cue {
         transform: none !important; opacity: 1 !important; transition: none !important;
       }
       [data-split]:not(.is-split) { visibility: visible; }
-      .chat__msg { animation: none; }
+      .rotator__item:first-child .rotator__text { transform: none !important; opacity: 1 !important; animation: none !important; }
+      .rotator__toggle { display: none; }
     }
   </style>
 {% endraw %}
@@ -819,6 +764,7 @@
       .preloader { display: none; }
       [data-split]:not(.is-split) { visibility: visible; }
       .split-unit, .hero__line .ch, .fade-up, .voices__text .word, .voices__figure-wrap .liquid, .hero__cue { transform: none; opacity: 1; }
+      .rotator__item:first-child .rotator__text { transform: none; opacity: 1; }
     </style>
   </noscript>
 
@@ -839,10 +785,11 @@
     <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
       <ul>
         <li><a href="#story" style="--i:0">About</a></li>
-        <li><a href="#ventures" style="--i:1">Projects</a></li>
-        <li><a href="#impact" style="--i:2">Impact</a></li>
-        <li><a href="#voices" style="--i:3">Clients</a></li>
-        <li><a href="#contact" style="--i:4">Contact</a></li>
+        <li><a href="#featured" style="--i:1">Featured</a></li>
+        <li><a href="#ventures" style="--i:2">Projects</a></li>
+        <li><a href="#impact" style="--i:3">Impact</a></li>
+        <li><a href="#voices" style="--i:4">Clients</a></li>
+        <li><a href="#contact" style="--i:5">Contact</a></li>
       </ul>
     </div>
     <nav class="site-nav" aria-label="Primary">
@@ -852,6 +799,7 @@
       </a>
       <ul class="nav-links">
         <li><a class="nav-link" href="#story">About</a></li>
+        <li><a class="nav-link" href="#featured">Featured</a></li>
         <li><a class="nav-link" href="#ventures">Projects</a></li>
         <li><a class="nav-link" href="#impact">Impact</a></li>
         <li><a class="nav-link" href="#voices">Clients</a></li>
@@ -873,7 +821,7 @@
           <span class="split-line"><span class="split-unit" style="--delay:160ms">Fullstack Dev</span></span>
           <span class="split-line"><span class="split-unit" style="--delay:240ms">Data Analyst</span></span>
         </h2>
-        <p class="hero__desc fade-up" id="heroDesc">AI Specialist and Systems Engineer from Surakarta. I build AI tools and automations that take manual work off people's hands, backed by a background in data.</p>
+        <p class="hero__desc fade-up" id="heroDesc">AI Specialist and Data Science student from Surakarta. I build AI tools that take manual work off people's hands, from a credit-readiness app for small businesses to a sign language reader that runs in the browser.</p>
       </div>
 
       <!--
@@ -898,16 +846,18 @@
     <!-- 4) Marquee -->
     <section class="marquee" aria-label="Focus areas">
       <div class="marquee__track">
-        <span class="marquee__item">AI Automation</span>
-        <span class="marquee__item">RAG &amp; LLM</span>
-        <span class="marquee__item">Fullstack Development</span>
         <span class="marquee__item">Machine Learning</span>
+        <span class="marquee__item">Computer Vision</span>
+        <span class="marquee__item">RAG &amp; LLM</span>
+        <span class="marquee__item">AI Automation</span>
         <span class="marquee__item">Data Analysis</span>
-        <span class="marquee__item" aria-hidden="true">AI Automation</span>
-        <span class="marquee__item" aria-hidden="true">RAG &amp; LLM</span>
-        <span class="marquee__item" aria-hidden="true">Fullstack Development</span>
+        <span class="marquee__item">Fullstack Development</span>
         <span class="marquee__item" aria-hidden="true">Machine Learning</span>
+        <span class="marquee__item" aria-hidden="true">Computer Vision</span>
+        <span class="marquee__item" aria-hidden="true">RAG &amp; LLM</span>
+        <span class="marquee__item" aria-hidden="true">AI Automation</span>
         <span class="marquee__item" aria-hidden="true">Data Analysis</span>
+        <span class="marquee__item" aria-hidden="true">Fullstack Development</span>
       </div>
     </section>
 
@@ -917,7 +867,7 @@
         <div class="story__left">
           <p class="eyebrow">About</p>
           <h2 class="heading heading--grow" data-split>Building AI that does the boring work.</h2>
-          <p class="story__body fade-up">I'm a Data Science student at Universitas Sebelas Maret who works on AI tools, fullstack apps and data. Right now I run internal AI infrastructure at Dzakiyah Store Group, build web apps for clients, and keep shipping side projects around LLMs and automation.</p>
+          <p class="story__body fade-up">I'm a Data Science student at Universitas Sebelas Maret who works on AI tools, fullstack apps and data. Right now I run internal AI infrastructure at Dzakiyah Store Group, build web apps for clients, and build my own projects in machine learning, computer vision and LLMs, measured on data the model has never seen.</p>
         </div>
         <ul class="story__right">
           <li class="principle fade-up" style="--delay:0ms">
@@ -964,22 +914,323 @@
       </div>
     </section>
 
-    <!-- 6) Projects -->
+    <!-- 6) Featured projects: the three projects to show first. Tabs switch between case studies (initFeatured) -->
+    <section class="section featured" id="featured">
+      <p class="eyebrow fade-up">Featured Projects</p>
+      <div class="featured__tabs fade-up" role="tablist" aria-label="Featured projects">
+        <button class="featured__tab" id="ft-layakin" type="button" role="tab" aria-selected="true" aria-controls="fp-layakin" tabindex="0" data-feature="layakin">Layakin</button>
+        <button class="featured__tab" id="ft-bisindo" type="button" role="tab" aria-selected="false" aria-controls="fp-bisindo" tabindex="-1" data-feature="bisindo">BISINDO</button>
+        <button class="featured__tab" id="ft-eko" type="button" role="tab" aria-selected="false" aria-controls="fp-eko" tabindex="-1" data-feature="eko">Eko</button>
+        <button class="featured__tab" id="ft-meong" type="button" role="tab" aria-selected="false" aria-controls="fp-meong" tabindex="-1" data-feature="meong">Cat Meows</button>
+        <button class="featured__tab" id="ft-detak" type="button" role="tab" aria-selected="false" aria-controls="fp-detak" tabindex="-1" data-feature="detak">Heart Rate</button>
+      </div>
+      <div class="featured__panel" id="fp-layakin" role="tabpanel" aria-labelledby="ft-layakin" tabindex="0">
+        <div class="story">
+          <div class="story__left">
+            <h2 class="heading heading--grow">Layakin turns bank statements into credit-ready books.</h2>
+            <p class="story__body">My best project, from the first idea to the last line of code. Small businesses already have months of sales sitting in their bank statements, but banks ask for financial statements they don&#x27;t have. Layakin builds those statements for them in minutes, with no daily bookkeeping.</p>
+            <p class="story__body featured__links"><a class="venture__tag" href="https://layakin.vercel.app/" target="_blank" rel="noreferrer noopener">Try it live ↗</a><a class="venture__tag" href="https://github.com/K4ZED/Layakin" target="_blank" rel="noreferrer noopener">View the code on GitHub ↗</a></p>
+          </div>
+          <ul class="story__right">
+            <li class="principle">
+              <span class="principle__num">01</span>
+              <div>
+                <h3 class="principle__title">What it is</h3>
+                <p class="principle__text">A web app for small businesses (UMKM). Upload bank statements as PDF or CSV and get a profit and loss report, cash flow, a credit readiness score, lender matches and an 8-page loan file ready for the bank.</p>
+                <p class="principle__when">Fintech · Working prototype</p>
+              </div>
+            </li>
+            <li class="principle">
+              <span class="principle__num">02</span>
+              <div>
+                <h3 class="principle__title">The problem it solves</h3>
+                <p class="principle__text">Only 3.51% of Indonesian small businesses have financial statements and 77% still keep books by hand, so banks have nothing to assess and loans stall. Yet their sales already flow through bank accounts and QRIS, which 49.4 million merchants use. The data exists, it just isn&#x27;t in the shape a bank needs.</p>
+                <p class="principle__when">Sources: OJK, Bank Indonesia, OCBC and NielsenIQ</p>
+              </div>
+            </li>
+            <li class="principle">
+              <span class="principle__num">03</span>
+              <div>
+                <h3 class="principle__title">How it works</h3>
+                <p class="principle__text">It reads statements from any bank, rebuilding table rows from the text positions in a PDF, merges overlapping files without counting a transaction twice and leaves out transfers between the owner&#x27;s own accounts. Every transaction is sorted into sales, raw materials, rent, utilities, wages, loan repayments and more (all editable). Then it builds monthly profit and loss and cash flow, and a 0 to 100 score weighs history length, income stability, profit margin, daily activity and positive cash flow, with a tip for each weak spot.</p>
+                <p class="principle__when">Upload · Read · Categorize · Report · Score</p>
+              </div>
+            </li>
+            <li class="principle">
+              <span class="principle__num">04</span>
+              <div>
+                <h3 class="principle__title">What makes it different</h3>
+                <p class="principle__text">No daily input and it works with any bank, unlike bookkeeping apps that need entries every day or bank apps that only read their own data. It suggests which type of lender fits best (KUR, private or Islamic banks, BPRs, cooperatives) and drafts the loan file in the SAK EMKM format. The score uses transparent rules because there is no labeled loan data to train on yet, and everything runs in the browser, so financial data never leaves the device.</p>
+                <p class="principle__when">Private by design · Any bank · Explainable score</p>
+              </div>
+            </li>
+            <li class="principle">
+              <span class="principle__num">05</span>
+              <div>
+                <h3 class="principle__title">Built with</h3>
+                <p class="principle__text">JavaScript with React and Vite, pdf.js for reading PDF statements, Papa Parse for CSV files, and plain CSS. No backend: parsing, categorizing, reporting and scoring all run client-side, and the core logic has its own tests.</p>
+                <p class="principle__when">JavaScript · React · pdf.js</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="featured__panel" id="fp-bisindo" role="tabpanel" aria-labelledby="ft-bisindo" tabindex="0" hidden>
+        <div class="story">
+          <div class="story__left">
+            <h2 class="heading heading--grow">BISINDO turns hand signs into text, live in the browser.</h2>
+            <p class="story__body">A camera reads the fingerspelling alphabet of BISINDO (Indonesian Sign Language) and types each letter as you hold the sign. It is meant for hearing people who want to start learning the alphabet and see right away whether a sign is right. I measured it on people the model never saw in training, not on a random split.</p>
+            <p class="story__body featured__links"><a class="venture__tag" href="{{ url_for('bisindo') }}" target="_blank" rel="noreferrer noopener">Try the live demo ↗</a><span class="venture__tag venture__tag--muted">Code: not public yet</span></p>
+          </div>
+          <ul class="story__right">
+            <li class="principle">
+              <span class="principle__num">01</span>
+              <div>
+                <h3 class="principle__title">What it is</h3>
+                <p class="principle__text">A web demo that reads the 26-letter BISINDO fingerspelling alphabet from a camera, shows its top three guesses with their confidence, and types a letter once the sign is held for 0.9 seconds. Hand tracking and the model run on the device, so no video leaves the browser.</p>
+                <p class="principle__when">Computer vision · On-device ML</p>
+              </div>
+            </li>
+            <li class="principle">
+              <span class="principle__num">02</span>
+              <div>
+                <h3 class="principle__title">The problem it solves</h3>
+                <p class="principle__text">BISINDO is how many Deaf Indonesians sign, but hearing people who want to say hello rarely have an easy way to start. Fingerspelling is where learners usually begin, and it is also how names and new words get spelled out.</p>
+                <p class="principle__when">For learners and for spelling names</p>
+              </div>
+            </li>
+            <li class="principle">
+              <span class="principle__num">03</span>
+              <div>
+                <h3 class="principle__title">How it works</h3>
+                <p class="principle__text">MediaPipe finds 21 points on each hand. From them come 368 features: joint angles, distances between fingertips, and where one hand sits relative to the other. A small ensemble (a neural network and logistic regression) picks the letter, averaged over the last 8 frames so the guess doesn&#x27;t flicker.</p>
+                <p class="principle__when">Detect · Measure · Classify · Type</p>
+              </div>
+            </li>
+            <li class="principle">
+              <span class="principle__num">04</span>
+              <div>
+                <h3 class="principle__title">Results</h3>
+                <p class="principle__text">Trained on 5,880 images and tested on two signers kept out of training: the best model reaches 74% and 78%, and the lighter one in the browser 69% and 75%. A random split would have claimed 82 to 89% by memorizing people. Running the hand detector on overlapping tiles cut images with no hand found from 22.5% to 3.4%. Hardest letters: X, where crossed fingers hide each other, and J and R, which really need motion.</p>
+                <p class="principle__when">Accuracy on unseen signers · 74% and 78%</p>
+              </div>
+            </li>
+            <li class="principle">
+              <span class="principle__num">05</span>
+              <div>
+                <h3 class="principle__title">Built with</h3>
+                <p class="principle__text">Python with MediaPipe, scikit-learn and LightGBM for training; plain JavaScript and MediaPipe Tasks Vision in the browser, with the JavaScript features and model checked to match Python exactly. Data: BISINDO DATASET by Arya Raden and Muhammad Asshafi (CC BY 4.0).</p>
+                <p class="principle__when">Python · MediaPipe · JavaScript</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="featured__panel" id="fp-eko" role="tabpanel" aria-labelledby="ft-eko" tabindex="0" hidden>
+        <div class="story">
+          <div class="story__left">
+            <h2 class="heading heading--grow">Eko answers questions about Central Java&#x27;s economy.</h2>
+            <p class="story__body">A Telegram bot that lets anyone ask about Central Java&#x27;s economy in plain language and get answers grounded in official BPS figures, not made up by the model.</p>
+            <p class="story__body featured__links"><a class="venture__tag" href="https://t.me/Eko_BPSbot" target="_blank" rel="noreferrer noopener">Try it on Telegram ↗</a><a class="venture__tag" href="https://github.com/K4ZED/RAG-NLP-T1-26" target="_blank" rel="noreferrer noopener">View the code on GitHub ↗</a></p>
+          </div>
+          <ul class="story__right">
+            <li class="principle">
+              <span class="principle__num">01</span>
+              <div>
+                <h3 class="principle__title">What it is</h3>
+                <p class="principle__text">A RAG chatbot on Telegram covering 12 economic topics for Central Java, including GRDP, inflation, exports and imports, industry, energy and farmer terms of trade.</p>
+                <p class="principle__when">AI · RAG · Live bot</p>
+              </div>
+            </li>
+            <li class="principle">
+              <span class="principle__num">02</span>
+              <div>
+                <h3 class="principle__title">The problem it solves</h3>
+                <p class="principle__text">Official BPS statistics are public, but they&#x27;re spread across hundreds of tables and coded values, which makes them hard to read for anyone who isn&#x27;t a statistician. A general chatbot can also make numbers up.</p>
+                <p class="principle__when">Data source: BPS Web API</p>
+              </div>
+            </li>
+            <li class="principle">
+              <span class="principle__num">03</span>
+              <div>
+                <h3 class="principle__title">How it works</h3>
+                <p class="principle__text">An ingest script pulls every economic variable for Central Java from the BPS Web API, decodes BPS&#x27;s packed value codes (180 of 180 keys matched on a quarterly GRDP series), drops series that are no longer updated and stores one document per variable and sector in ChromaDB. For each question the bot retrieves the five closest documents and Gemini explains those numbers.</p>
+                <p class="principle__when">Ingest · Embed · Retrieve · Answer</p>
+              </div>
+            </li>
+            <li class="principle">
+              <span class="principle__num">04</span>
+              <div>
+                <h3 class="principle__title">What makes it different</h3>
+                <p class="principle__text">Answers stay grounded in official data instead of the model&#x27;s memory. Embeddings run locally with a free multilingual model, which also copes better with typos, or through the Gemini API. Gemini falls back to a lighter model when it&#x27;s busy, and the bot tells small talk apart from real data questions.</p>
+                <p class="principle__when">Grounded answers · Local embeddings · Topic menu</p>
+              </div>
+            </li>
+            <li class="principle">
+              <span class="principle__num">05</span>
+              <div>
+                <h3 class="principle__title">Built with</h3>
+                <p class="principle__text">Python, ChromaDB as the vector database, sentence-transformers for local embeddings, the Gemini API and the Telegram Bot API.</p>
+                <p class="principle__when">Python · ChromaDB · Gemini</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="featured__panel" id="fp-meong" role="tabpanel" aria-labelledby="ft-meong" tabindex="0" hidden>
+        <div class="story">
+          <div class="story__left">
+            <h2 class="heading heading--grow">Can AI tell why a cat is meowing? A little.</h2>
+            <p class="story__body">Record a meow and the app guesses the situation: asking for food, being brushed, or alone in an unfamiliar place. The more useful result is how far that guess can be trusted, so I measured it on cats the model had never heard.</p>
+            <p class="story__body featured__links"><span class="venture__tag venture__tag--muted">Demo and code: not online yet</span></p>
+          </div>
+          <ul class="story__right">
+            <li class="principle">
+              <span class="principle__num">01</span>
+              <div>
+                <h3 class="principle__title">What it is</h3>
+                <p class="principle__text">A web demo that listens to one meow and shows its guess among three situations, with a probability for each. You can record with the microphone, upload a sound file or try three sample meows. Everything runs in the browser and no audio is uploaded. The microphone only turns on when you press the button.</p>
+                <p class="principle__when">Audio ML · On-device</p>
+              </div>
+            </li>
+            <!-- TODO(Kenza): add your own reason for building this (owned or looked after cats? tried a cat translator app?). Left out on purpose, not invented. -->
+            <li class="principle">
+              <span class="principle__num">02</span>
+              <div>
+                <h3 class="principle__title">Why I built it</h3>
+                <p class="principle__text">Cat translator apps are used by a lot of people. One was reported to pass 3 million downloads, and the accuracy figures come from the makers themselves. A 2019 paper on data from the same project as mine reports 96%. I wanted to know what holds up when the cat is one the model has never heard.</p>
+                <p class="principle__when">Sources: PetsRadar, Ntalampiras et al. 2019</p>
+              </div>
+            </li>
+            <li class="principle">
+              <span class="principle__num">03</span>
+              <div>
+                <h3 class="principle__title">How it works</h3>
+                <p class="principle__text">From each meow it measures length, pitch, loudness and tone color (MFCC), about 100 numbers in all. A support vector machine, a classic classifier, turns them into a probability for each situation. The measuring code is written once in JavaScript and also used to prepare the training data, so the browser computes exactly what the model learned from.</p>
+                <p class="principle__when">Record · Measure · Classify</p>
+              </div>
+            </li>
+            <li class="principle">
+              <span class="principle__num">04</span>
+              <div>
+                <h3 class="principle__title">Results</h3>
+                <p class="principle__text">Trained on 440 meows from 21 cats. On a random split it scores about 70%. On cats it has never heard it scores 48% (51% for the best offline model), where guessing gives 33%. These are balanced accuracy, so each situation counts equally. The gap is the finding: the same measurements can name which of the 21 cats is meowing 75% of the time, so a random split rewards recognizing the cat, not the meaning. The paper doesn&#x27;t say whether cats were kept apart between training and test, so its 96% is probably comparable to my random split. A large pretrained audio model (YAMNet) did worse than simple sound measurements, 45.5% against 51.1%. Limits: three situations, 21 cats of two breeds recorded in Italy, and not a tool for cat health or behavior.</p>
+                <p class="principle__when">Balanced accuracy · 48% on unseen cats, 33% by chance</p>
+              </div>
+            </li>
+            <li class="principle">
+              <span class="principle__num">05</span>
+              <div>
+                <h3 class="principle__title">Built with</h3>
+                <p class="principle__text">Python with librosa, scikit-learn, LightGBM and MediaPipe (YAMNet) for the experiments. Plain JavaScript with the Web Audio API in the browser, where the SVM is implemented in JavaScript and checked against scikit-learn on 60 examples, with the same top guess in all 60. Data: CatMeows by Ludovico et al., University of Milan (CC BY-NC 4.0).</p>
+                <p class="principle__when">Python · scikit-learn · Web Audio</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="featured__panel" id="fp-detak" role="tabpanel" aria-labelledby="ft-detak" tabindex="0" hidden>
+        <div class="story">
+          <div class="story__left">
+            <h2 class="heading heading--grow">Heart rate from a face video, with no sensor.</h2>
+            <p class="story__body">A camera reads the tiny color changes that each heartbeat causes in the skin of the face and turns them into beats per minute. I compared it with a finger oximeter on recorded videos to see how close it gets and when it fails.</p>
+            <p class="story__body featured__links"><span class="venture__tag venture__tag--muted">Demo and code: not online yet</span></p>
+          </div>
+          <ul class="story__right">
+            <li class="principle">
+              <span class="principle__num">01</span>
+              <div>
+                <h3 class="principle__title">What it is</h3>
+                <p class="principle__text">A web demo that estimates pulse from a live camera. It finds the face, averages the skin color of the forehead and both cheeks, and shows beats per minute with a signal quality reading. The first number appears about 10 seconds after the face is seen. The camera only starts when you press the button, and nothing leaves the browser.</p>
+                <p class="principle__when">Computer vision · Signal processing</p>
+              </div>
+            </li>
+            <!-- TODO(Kenza): add your own reason for building this (needed a pulse check without a device? someone in the family to monitor?). Left out on purpose, not invented. -->
+            <li class="principle">
+              <span class="principle__num">02</span>
+              <div>
+                <h3 class="principle__title">Why I built it</h3>
+                <p class="principle__text">Pulse is one of the most basic vital signs, but a finger oximeter or a smartwatch isn&#x27;t something everyone owns, and a camera is. Heart disease is the second leading cause of death in Indonesia after stroke. Apple Watch reads pulse with the same principle, photoplethysmography, using green LEDs and a light sensor on the wrist. This project tries the principle with an ordinary camera and room light.</p>
+                <p class="principle__when">Sources: Kemenkes, Apple Support</p>
+              </div>
+            </li>
+            <li class="principle">
+              <span class="principle__num">03</span>
+              <div>
+                <h3 class="principle__title">How it works</h3>
+                <p class="principle__text">MediaPipe finds 478 points on the face, which give three skin areas: the forehead above the eyebrows and both cheeks. Their average red, green and blue values are tracked frame by frame. The POS method (Wang et al., 2017) combines the colors so lighting changes and skin shine cancel out, a band filter keeps 42 to 180 beats per minute, and the strongest peak in the spectrum over the last 10 seconds is the pulse.</p>
+                <p class="principle__when">Detect · Average · Filter · Count</p>
+              </div>
+            </li>
+            <li class="principle">
+              <span class="principle__num">04</span>
+              <div>
+                <h3 class="principle__title">Results</h3>
+                <p class="principle__text">Tested on 24 of the 42 people in the UBFC-rPPG dataset against the pulse read from a finger oximeter. In the demo&#x27;s live setting, which only sees the last 10 seconds, the error averages 1.1 beats per minute and 98.6% of readings are within 5. The simplest approach, the green channel alone, was off by 13.7 on average in the offline test. The signal quality score earns its place: readings flagged weak (8.7%) were off by 4.4 on average, the rest by 0.8. That threshold was picked on the same 24 people and gets retested on the remaining 18. Limits: people sitting still, indoors, with good light. Not tested for big movement, dim light, phone cameras or different skin tones, and not a medical device.</p>
+                <p class="principle__when">Error vs oximeter · 1.1 beats per minute</p>
+              </div>
+            </li>
+            <li class="principle">
+              <span class="principle__num">05</span>
+              <div>
+                <h3 class="principle__title">Built with</h3>
+                <p class="principle__text">Python with NumPy and SciPy for the evaluation, plain JavaScript with MediaPipe Tasks Vision in the browser. The browser code gives the same pulse as the Python code in 72 of 72 test cases, and that check exposed a double-filtering bug on the Python side. Data: UBFC-rPPG, DATASET_2 (Bobbia et al., 2017). No face from the dataset is shown anywhere.</p>
+                <p class="principle__when">Python · MediaPipe · JavaScript</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7) All projects -->
     <section class="section ventures" id="ventures">
       <div class="section-head">
         <div>
           <p class="eyebrow">Selected Projects</p>
           <h2 class="heading heading--grow" data-split>Things I've built.</h2>
         </div>
-        <p class="label">12 / Projects</p>
+        <p class="label">18 / Projects</p>
       </div>
 
       <!--
         Project images: set data-src on a figure to an image path, e.g.
-        data-src="{{ url_for('static', filename='img/projects/sentiment.webp') }}"
+        data-src="static/img/projects/sentiment.webp" via url_for(...) in this template (the file must exist, or the build fails).
         Leave data-src empty to show the branded placeholder with the project name.
       -->
       <ul class="ventures__grid" id="ventureGrid">
+        <li class="fade-up">
+          <article class="venture" data-liquid-hover>
+            <figure class="liquid" data-scale="28" data-src="" data-label="Layakin" role="img" aria-label="Layakin"><div class="liquid-media"></div></figure>
+            <div class="venture__row">
+              <div>
+                <h3 class="venture__name">Layakin</h3>
+                <p class="venture__blurb">Turns a small business&#x27;s bank statements (PDF or CSV) into a profit and loss report, cash flow, a credit readiness score and a bank-ready loan file. My idea, built from start to finish.</p>
+              </div>
+              <div class="venture__meta">
+                <p class="venture__tech">React, Vite, pdf.js</p>
+                <a class="venture__tag" href="#featured" data-feature-open="layakin">Idea &amp; Build ↑</a>
+              </div>
+            </div>
+            <p class="label venture__cat">Fintech</p>
+          </article>
+        </li>
+        <li class="fade-up">
+          <article class="venture" data-liquid-hover>
+            <figure class="liquid" data-scale="28" data-src="" data-label="BISINDO" role="img" aria-label="BISINDO Fingerspelling Reader"><div class="liquid-media"></div></figure>
+            <div class="venture__row">
+              <div>
+                <h3 class="venture__name">BISINDO Fingerspelling Reader</h3>
+                <p class="venture__blurb">Reads the Indonesian Sign Language (BISINDO) alphabet from a camera and types it as text, live in the browser. Tested on two signers the model never saw: 74% and 78%.</p>
+              </div>
+              <div class="venture__meta">
+                <p class="venture__tech">Python, MediaPipe, LightGBM, JavaScript</p>
+                <a class="venture__tag" href="#featured" data-feature-open="bisindo">Case Study ↑</a>
+              </div>
+            </div>
+            <p class="label venture__cat">Computer Vision, ML</p>
+          </article>
+        </li>
         <li class="fade-up">
           <article class="venture" data-liquid-hover>
             <figure class="liquid" data-scale="28" data-src="" data-label="Eko" role="img" aria-label="Eko"><div class="liquid-media"></div></figure>
@@ -989,11 +1240,43 @@
                 <p class="venture__blurb">Telegram bot that answers questions about Central Java&#x27;s economy in plain language, grounded in official BPS data across 12 topics.</p>
               </div>
               <div class="venture__meta">
-                <p class="venture__tech">Python, OpenAI &amp; Gemini API, ChromaDB</p>
+                <p class="venture__tech">Python, Gemini API, ChromaDB</p>
                 <a class="venture__tag" href="https://t.me/Eko_BPSbot" target="_blank" rel="noreferrer noopener">Live Bot ↗</a>
               </div>
             </div>
             <p class="label venture__cat">AI, RAG</p>
+          </article>
+        </li>
+        <li class="fade-up">
+          <article class="venture" data-liquid-hover>
+            <figure class="liquid" data-scale="28" data-src="" data-label="Cat Meows" role="img" aria-label="Cat Meow Translator"><div class="liquid-media"></div></figure>
+            <div class="venture__row">
+              <div>
+                <h3 class="venture__name">Cat Meow Translator</h3>
+                <p class="venture__blurb">Guesses why a cat is meowing: asking for food, being brushed, or alone. Tested on cats it has never heard: 48% right, against 33% by chance.</p>
+              </div>
+              <div class="venture__meta">
+                <p class="venture__tech">Python, scikit-learn, JavaScript</p>
+                <a class="venture__tag" href="#featured" data-feature-open="meong">Case Study ↑</a>
+              </div>
+            </div>
+            <p class="label venture__cat">Audio ML</p>
+          </article>
+        </li>
+        <li class="fade-up">
+          <article class="venture" data-liquid-hover>
+            <figure class="liquid" data-scale="28" data-src="" data-label="Heart Rate" role="img" aria-label="Heart Rate from Face Video"><div class="liquid-media"></div></figure>
+            <div class="venture__row">
+              <div>
+                <h3 class="venture__name">Heart Rate from Face Video</h3>
+                <p class="venture__blurb">Estimates pulse from a webcam video by reading tiny color changes in the skin. Off by about 1 beat per minute on 24 people sitting still, compared with a finger oximeter.</p>
+              </div>
+              <div class="venture__meta">
+                <p class="venture__tech">Python, MediaPipe, SciPy, JavaScript</p>
+                <a class="venture__tag" href="#featured" data-feature-open="detak">Case Study ↑</a>
+              </div>
+            </div>
+            <p class="label venture__cat">Computer Vision, Signal Processing</p>
           </article>
         </li>
         <li class="fade-up">
@@ -1005,14 +1288,14 @@
                 <p class="venture__blurb">Turns long YouTube podcasts and live streams into vertical short clips, with auto moment picking, smart reframing and subtitles.</p>
               </div>
               <div class="venture__meta">
-                <p class="venture__tech">Python, LLM, Computer Vision</p>
-                <p class="venture__tag">Personal Tool</p>
+                <p class="venture__tech">Node.js, Whisper, LLM, ffmpeg</p>
+                <a class="venture__tag" href="https://github.com/K4ZED/ClipperWannabe" target="_blank" rel="noreferrer noopener">Code ↗</a>
               </div>
             </div>
             <p class="label venture__cat">AI, Video</p>
           </article>
         </li>
-        <li class="fade-up">
+        <li class="fade-up venture-extra" hidden>
           <article class="venture" data-liquid-hover>
             <figure class="liquid" data-scale="28" data-src="" data-label="Agent HQ" role="img" aria-label="Agent HQ"><div class="liquid-media"></div></figure>
             <div class="venture__row">
@@ -1028,7 +1311,7 @@
             <p class="label venture__cat">AI Automation</p>
           </article>
         </li>
-        <li class="fade-up">
+        <li class="fade-up venture-extra" hidden>
           <article class="venture" data-liquid-hover>
             <figure class="liquid" data-scale="28" data-src="" data-label="Batik Manekin Studio" role="img" aria-label="Batik Manekin Studio"><div class="liquid-media"></div></figure>
             <div class="venture__row">
@@ -1044,7 +1327,7 @@
             <p class="label venture__cat">Generative AI</p>
           </article>
         </li>
-        <li class="fade-up">
+        <li class="fade-up venture-extra" hidden>
           <article class="venture" data-liquid-hover>
             <figure class="liquid" data-scale="28" data-src="" data-label="Geniuz" role="img" aria-label="Geniuz"><div class="liquid-media"></div></figure>
             <div class="venture__row">
@@ -1060,7 +1343,7 @@
             <p class="label venture__cat">Fullstack</p>
           </article>
         </li>
-        <li class="fade-up">
+        <li class="fade-up venture-extra" hidden>
           <article class="venture" data-liquid-hover>
             <figure class="liquid" data-scale="28" data-src="" data-label="Gym Management PWA" role="img" aria-label="Gym Management PWA"><div class="liquid-media"></div></figure>
             <div class="venture__row">
@@ -1069,11 +1352,43 @@
                 <p class="venture__blurb">Member and admin apps with QR check-in, class and trainer booking, memberships and payments.</p>
               </div>
               <div class="venture__meta">
-                <p class="venture__tech">Next.js, Supabase</p>
-                <p class="venture__tag">PWA</p>
+                <p class="venture__tech">TypeScript, React, Express, Supabase</p>
+                <a class="venture__tag" href="https://gymmanagement-tau.vercel.app" target="_blank" rel="noreferrer noopener">Live Demo ↗</a>
               </div>
             </div>
             <p class="label venture__cat">Fullstack</p>
+          </article>
+        </li>
+        <li class="fade-up venture-extra" hidden>
+          <article class="venture" data-liquid-hover>
+            <figure class="liquid" data-scale="28" data-src="" data-label="CRM Dashboard" role="img" aria-label="CRM Dashboard, Olist E-Commerce"><div class="liquid-media"></div></figure>
+            <div class="venture__row">
+              <div>
+                <h3 class="venture__name">CRM Dashboard, Olist</h3>
+                <p class="venture__blurb">Customer dashboard for 93k e-commerce customers. Only 3% came back and 59% had gone inactive, so win-back of the "At Risk" and "Hibernating" RFM segments came first.</p>
+              </div>
+              <div class="venture__meta">
+                <p class="venture__tech">Tableau, RFM</p>
+                <a class="venture__tag" href="https://public.tableau.com/app/profile/kenza.wijaya/viz/CRM_Dashboard_17941510407130" target="_blank" rel="noreferrer noopener">Dashboard ↗</a>
+              </div>
+            </div>
+            <p class="label venture__cat">Data Analysis</p>
+          </article>
+        </li>
+        <li class="fade-up venture-extra" hidden>
+          <article class="venture" data-liquid-hover>
+            <figure class="liquid" data-scale="28" data-src="" data-label="Rice Forecasting" role="img" aria-label="Rice Production Forecasting"><div class="liquid-media"></div></figure>
+            <div class="venture__row">
+              <div>
+                <h3 class="venture__name">Rice Production Forecasting</h3>
+                <p class="venture__blurb">Group project forecasting Indonesia&#x27;s monthly rice production with classical and machine learning models. I owned cleaning, EDA, STL decomposition, stationarity tests and the seasonal naive baseline.</p>
+              </div>
+              <div class="venture__meta">
+                <p class="venture__tech">Python, Time Series</p>
+                <a class="venture__tag" href="https://github.com/K4ZED/UNS-TimeSeries-Bagging-RF-26" target="_blank" rel="noreferrer noopener">Code ↗</a>
+              </div>
+            </div>
+            <p class="label venture__cat">Forecasting</p>
           </article>
         </li>
         <li class="fade-up venture-extra" hidden>
@@ -1117,8 +1432,8 @@
                 <p class="venture__blurb">Land-cover classification and spatial analysis of rice fields in Boyolali, Klaten and Sukoharjo.</p>
               </div>
               <div class="venture__meta">
-                <p class="venture__tech">Google Earth Engine</p>
-                <p class="venture__tag">Research</p>
+                <p class="venture__tech">Google Earth Engine, Sentinel-2</p>
+                <a class="venture__tag" href="https://k4zed.github.io/Geo26/" target="_blank" rel="noreferrer noopener">Dashboard ↗</a>
               </div>
             </div>
             <p class="label venture__cat">Geospatial</p>
@@ -1174,11 +1489,11 @@
         </li>
       </ul>
       <div class="ventures__more">
-        <button class="more-btn" id="moreProjects" type="button" aria-controls="ventureGrid" aria-expanded="false">Show all projects <span aria-hidden="true">+6</span></button>
+        <button class="more-btn" id="moreProjects" type="button" aria-controls="ventureGrid" aria-expanded="false">Show all projects <span aria-hidden="true">+12</span></button>
       </div>
     </section>
 
-    <!-- 7) Impact -->
+    <!-- 8) Impact -->
     <section class="section impact" id="impact">
       <div class="section-head">
         <div>
@@ -1190,11 +1505,11 @@
       <dl class="stats">
         <div class="stat fade-up" style="--delay:0ms"><dt>Years in tech</dt><dd>5+</dd></div>
         <div class="stat fade-up" style="--delay:110ms"><dt>Client web apps</dt><dd>8+</dd></div>
-        <div class="stat fade-up" style="--delay:220ms"><dt>Projects built</dt><dd>12</dd></div>
+        <div class="stat fade-up" style="--delay:220ms"><dt>Projects built</dt><dd>18</dd></div>
         <div class="stat fade-up" style="--delay:330ms"><dt>Best Project Awards</dt><dd>3</dd></div>
       </dl>
 
-      <!-- GitHub contribution calendar (data from the /gh-data route) -->
+      <!-- GitHub contribution calendar (data from gh-data.json, frozen at build time) -->
       <div class="gh fade-up" id="gh">
         <div class="gh__head">
           <p class="eyebrow">GitHub Activity</p>
@@ -1222,7 +1537,7 @@
       </div>
     </section>
 
-    <!-- 8) Clients -->
+    <!-- 9) Clients -->
     <section class="section voices" id="voices">
       <div class="section-head">
         <div>
@@ -1287,10 +1602,19 @@
       </div>
     </section>
 
-    <!-- 9) Contact -->
+    <!-- 10) Contact -->
     <footer class="contact" id="contact">
-      <p class="eyebrow">Let's Talk</p>
-      <h2 class="heading" data-split>Got a workflow that should run itself?</h2>
+      <div class="contact__top">
+        <p class="eyebrow">Let's Talk</p>
+        <button class="rotator__toggle" id="rotatorToggle" type="button" hidden>Pause headline</button>
+      </div>
+      <!-- Rotating headline: one phrase per offer (automation, data, AI, fullstack). Edit the phrases here and keep them about the same length. Only the first is exposed to screen readers until the script swaps them. -->
+      <h2 class="heading rotator" id="contactHeading">
+        <span class="rotator__item"><span class="rotator__text">Got a workflow that should run itself?</span></span>
+        <span class="rotator__item" aria-hidden="true"><span class="rotator__text">Got data that should answer a question?</span></span>
+        <span class="rotator__item" aria-hidden="true"><span class="rotator__text">Got a model that needs an honest test?</span></span>
+        <span class="rotator__item" aria-hidden="true"><span class="rotator__text">Got an idea that needs a working app?</span></span>
+      </h2>
       <p class="contact__body fade-up">I'm open to AI, automation and fullstack work. Send me a message and I'll get back to you.</p>
       <div class="contact__mail-wrap fade-up" style="--delay:90ms">
         <a class="contact__mail" href="mailto:kenzaathallah.wijaya@gmail.com"><span>kenzaathallah.wijaya@gmail.com</span><span aria-hidden="true">↗</span></a>
@@ -1305,7 +1629,8 @@
           <ul>
             <li><a class="social-link" href="https://github.com/K4ZED" target="_blank" rel="noreferrer noopener">GitHub</a></li>
             <li><a class="social-link" href="https://linkedin.com/in/kenzaathallah" target="_blank" rel="noreferrer noopener">LinkedIn</a></li>
-            <li><a class="social-link" href="{{ url_for('static', filename='cv/CV-Kenza-Athallah-Nandana-Wijaya.pdf') }}" target="_blank" rel="noreferrer noopener">Download CV</a></li>
+            <li><a class="social-link" href="{{ url_for('static', filename='cv/CV-Kenza-Athallah-Nandana-Wijaya.pdf') }}" target="_blank" rel="noreferrer noopener">CV (English)</a></li>
+            <li><a class="social-link" href="{{ url_for('static', filename='cv/CV-Kenza-Athallah-Nandana-Wijaya-ID.pdf') }}" target="_blank" rel="noreferrer noopener">CV (Indonesia)</a></li>
           </ul>
         </nav>
         <div class="footer-bar__copy">
@@ -1314,37 +1639,6 @@
       </div>
     </footer>
   </main>
-
-  <!-- Chat widget (Byte), talks to the /chat route -->
-  <div class="chat" id="chat">
-    <div class="chat__panel" id="chatPanel" role="dialog" aria-label="Chat with Byte" aria-hidden="true">
-      <div class="chat__head">
-        <div class="chat__who">
-          <span class="chat__avatar" aria-hidden="true">B</span>
-          <div>
-            <p class="chat__title">Byte</p>
-            <p class="chat__sub">Kenza's virtual assistant</p>
-          </div>
-        </div>
-        <button class="chat__close" id="chatClose" type="button" aria-label="Close chat">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-      </div>
-      <div class="chat__msgs" id="chatMsgs" data-lenis-prevent>
-        <div class="chat__msg chat__msg--bot">Hi! This is Byte, the assistant on Kenza's portfolio. I answer as Kenza, so ask me about my projects, experience, skills or how to reach me.</div>
-      </div>
-      <form class="chat__form" id="chatForm" autocomplete="off">
-        <input class="chat__input" id="chatInput" type="text" maxlength="300" placeholder="Type a message…" aria-label="Message" />
-        <button class="chat__send" id="chatSend" type="submit" aria-label="Send message">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-      </form>
-    </div>
-    <button class="chat__toggle" id="chatToggle" type="button" aria-label="Open chat" aria-expanded="false" aria-controls="chatPanel">
-      <svg class="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
-      <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-  </div>
 
 {% raw %}
   <script>
@@ -1426,11 +1720,10 @@
       const roles = $("#heroRoles");
       const desc = $("#heroDesc");
       const cue = $("#heroCue");
-      const chat = $("#chat");
       if (reduce) {
         lines.forEach((l) => l.classList.add("is-played"));
         roles.classList.add("is-played");
-        desc.classList.add("in-view"); cue.classList.add("in-view"); chat.classList.add("in-view");
+        desc.classList.add("in-view"); cue.classList.add("in-view");
         return;
       }
       const REVEAL_DELAY = 2500;
@@ -1438,7 +1731,7 @@
       at(REVEAL_DELAY + 240, () => lines[1].classList.add("is-played"));
       at(2700, () => roles.classList.add("is-played"));
       at(2900, () => desc.classList.add("in-view"));
-      at(3400, () => { cue.classList.add("in-view"); chat.classList.add("in-view"); });
+      at(3400, () => cue.classList.add("in-view"));
     }
 
     /* ── Line-by-line heading split ── */
@@ -1469,6 +1762,38 @@
         el.textContent = el.dataset.text;
         el.removeAttribute("aria-label");
       }, total);
+    }
+
+    /* ── Rotating headline (Contact) ── */
+    function initRotator() {
+      const head = $("#contactHeading"), btn = $("#rotatorToggle");
+      const items = head ? $$(".rotator__item", head) : [];
+      if (items.length < 2) return;
+      if (reduce || !("IntersectionObserver" in window)) { items[0].classList.add("is-static"); return; }
+      const HOLD = 4200, OUT = 700, GAP = 250; // ms on screen, leave animation, pause before the next one arrives
+      let cur = 0, timer = null, paused = false, inView = false, started = false;
+      const swap = () => {
+        if (document.hidden) return;
+        const from = items[cur], to = items[(cur + 1) % items.length];
+        from.classList.replace("is-in", "is-out");
+        from.setAttribute("aria-hidden", "true");
+        setTimeout(() => from.classList.remove("is-out"), OUT);
+        setTimeout(() => { to.classList.add("is-in"); to.removeAttribute("aria-hidden"); }, GAP);
+        cur = (cur + 1) % items.length;
+      };
+      const run = () => { if (!timer && inView && !paused) timer = setInterval(swap, HOLD); };
+      const stop = () => { clearInterval(timer); timer = null; };
+      new IntersectionObserver((entries) => {
+        inView = entries[0].isIntersecting;
+        if (inView && !started) { started = true; items[0].classList.add("is-in"); }
+        if (inView) run(); else stop();
+      }, { threshold: 0.3 }).observe(head);
+      btn.hidden = false;
+      btn.addEventListener("click", () => {
+        paused = !paused;
+        btn.textContent = paused ? "Play headline" : "Pause headline";
+        if (paused) stop(); else { swap(); run(); }
+      });
     }
 
     /* ── In-view reveals (IntersectionObserver, threshold 0, once) ── */
@@ -1613,6 +1938,38 @@
       });
     }
 
+    /* ── Featured projects: tabs ── */
+    function initFeatured() {
+      const tabs = $$(".featured__tab");
+      if (!tabs.length) return;
+      const select = (id, focus) => {
+        tabs.forEach((t) => {
+          const on = t.dataset.feature === id;
+          t.setAttribute("aria-selected", String(on));
+          t.tabIndex = on ? 0 : -1;
+          const panel = document.getElementById(t.getAttribute("aria-controls"));
+          if (on && panel.hidden) {
+            panel.hidden = false;
+            panel.classList.remove("is-entering"); void panel.offsetWidth; panel.classList.add("is-entering");
+          } else if (!on) panel.hidden = true;
+          if (on && focus) t.focus();
+        });
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener("click", () => select(t.dataset.feature));
+        t.addEventListener("keydown", (e) => {
+          const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+          if (e.key === "Home" || e.key === "End" || step) {
+            e.preventDefault();
+            const j = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : (i + step + tabs.length) % tabs.length;
+            select(tabs[j].dataset.feature, true);
+          }
+        });
+      });
+      // links elsewhere on the page can open a given tab, e.g. the Layakin project card
+      $$("[data-feature-open]").forEach((a) => a.addEventListener("click", () => select(a.dataset.featureOpen)));
+    }
+
     /* ── 2) Nav, anchors, mobile menu ── */
     function initNav() {
       const burger = $("#burger");
@@ -1622,7 +1979,6 @@
         burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
         menu.classList.toggle("is-open", open);
         menu.setAttribute("aria-hidden", String(!open));
-        root.classList.toggle("chat-hidden", open);
         if (window.lenis) open ? window.lenis.stop() : window.lenis.start();
       };
       burger.addEventListener("click", () => setMenu(burger.getAttribute("aria-expanded") !== "true"));
@@ -1688,7 +2044,7 @@
       });
     }
 
-    /* ── GitHub contribution calendar (/gh-data) ── */
+    /* ── GitHub contribution calendar (gh-data.json, snapshot written at build time) ── */
     function initGithub() {
       const box = $("#gh");
       const grid = $("#ghGrid");
@@ -1709,7 +2065,7 @@
         totalEl.textContent = "Could not load GitHub activity right now.";
       };
 
-      fetch("/gh-data")
+      fetch("gh-data.json") // relative: works at the domain root and under a /repo/ path
         .then((r) => r.json())
         .then((data) => {
           const days = (data && data.contributions) || [];
@@ -1771,139 +2127,6 @@
       }
     }
 
-    /* ── Chat widget (/chat) ── */
-    function initChat() {
-      const wrap = $("#chat");
-      const toggle = $("#chatToggle");
-      const panel = $("#chatPanel");
-      const closeBtn = $("#chatClose");
-      const form = $("#chatForm");
-      const input = $("#chatInput");
-      const send = $("#chatSend");
-      const msgs = $("#chatMsgs");
-      let open = false;
-
-      const setOpen = (o) => {
-        open = o;
-        wrap.classList.toggle("is-open", o);
-        toggle.setAttribute("aria-expanded", String(o));
-        toggle.setAttribute("aria-label", o ? "Close chat" : "Open chat");
-        panel.setAttribute("aria-hidden", String(!o));
-        if (o) setTimeout(() => input.focus({ preventScroll: true }), 260);
-        else toggle.focus({ preventScroll: true });
-      };
-      toggle.addEventListener("click", () => setOpen(!open));
-      closeBtn.addEventListener("click", () => setOpen(false));
-      addEventListener("keydown", (e) => { if (e.key === "Escape" && open) setOpen(false); });
-
-      const bottom = () => { msgs.scrollTop = msgs.scrollHeight; };
-
-      // Turn emails and known links in bot replies into clickable links (built as DOM nodes, never innerHTML)
-      const LINK_RE = /([\w.+-]+@[\w-]+\.[\w.]+|https?:\/\/\S+|(?:t\.me|github\.com|linkedin\.com|portfolio-kazed\.my\.id|[\w-]+\.vercel\.app)(?:\/\S*)?)/gi;
-      const linkify = (el, text) => {
-        let last = 0;
-        text.replace(LINK_RE, (m, _g, idx) => {
-          const clean = m.replace(/[.,;:!?)]+$/, "");
-          el.appendChild(document.createTextNode(text.slice(last, idx)));
-          const a = document.createElement("a");
-          a.textContent = clean;
-          if (clean.includes("@") && !clean.includes("/")) a.href = "mailto:" + clean;
-          else {
-            let href = /^https?:/i.test(clean) ? clean : "https://" + clean;
-            // own site links (e.g. the CV) resolve against this origin, so they work locally too
-            if (/^https:\/\/portfolio-kazed\.my\.id\//i.test(href)) href = href.replace(/^https:\/\/portfolio-kazed\.my\.id/i, "");
-            a.href = href;
-            a.target = "_blank";
-            a.rel = "noreferrer noopener";
-          }
-          el.appendChild(a);
-          last = idx + clean.length;
-          return m;
-        });
-        el.appendChild(document.createTextNode(text.slice(last)));
-      };
-
-      const add = (text, who) => {
-        const d = document.createElement("div");
-        d.className = `chat__msg chat__msg--${who}`;
-        if (who === "bot") linkify(d, text);
-        else d.textContent = text;
-        msgs.appendChild(d);
-        bottom();
-      };
-
-      // Quick-reply buttons
-      const clearChips = () => $$(".chat__chips", msgs).forEach((c) => c.remove());
-      const showChips = (list) => {
-        clearChips();
-        if (!Array.isArray(list) || !list.length) return;
-        const row = document.createElement("div");
-        row.className = "chat__chips";
-        list.forEach((s) => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "chat__chip";
-          b.textContent = s.label;
-          b.addEventListener("click", () => ask(s.message, s.label));
-          row.appendChild(b);
-        });
-        msgs.appendChild(row);
-        bottom();
-      };
-      const typing = (on) => {
-        const t = $("#chatTyping");
-        if (!on) { if (t) t.remove(); return; }
-        const d = document.createElement("div");
-        d.className = "chat__typing";
-        d.id = "chatTyping";
-        d.innerHTML = "<span></span><span></span><span></span>";
-        msgs.appendChild(d);
-        bottom();
-      };
-
-      // `label` is what the visitor sees in their bubble (for quick replies), `text` is what gets sent
-      async function ask(text, label) {
-        if (!text || send.disabled) return;
-        clearChips();
-        add(label || text, "user");
-        typing(true);
-        send.disabled = true; input.disabled = true;
-        try {
-          const res = await fetch("/chat", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ message: text }),
-          });
-          const data = await res.json();
-          typing(false);
-          add(data.response || "Something went wrong. Please try again.", "bot");
-          showChips(data.suggestions);
-        } catch {
-          typing(false);
-          add("Sorry, I couldn't reach the server. Please try again.", "bot");
-        } finally {
-          send.disabled = false; input.disabled = false;
-          input.focus({ preventScroll: true });
-        }
-      }
-
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const text = input.value.trim();
-        if (!text) return;
-        input.value = "";
-        ask(text);
-      });
-
-      // starter quick replies under the greeting (same as chatbot.SUGGESTIONS["en"])
-      showChips([
-        { label: "Projects", message: "what projects have you built" },
-        { label: "Experience", message: "what's your experience" },
-        { label: "Skills", message: "what are your skills" },
-        { label: "Contact", message: "how can I contact you" },
-      ]);
-    }
-
     /* ── Boot ── */
     runPreloader();
     initNav();
@@ -1911,8 +2134,9 @@
     $$(".liquid").forEach(initLiquid);
     initVoices();
     initMoreProjects();
+    initFeatured();
+    initRotator();
     initGithub();
-    initChat();
     const startReveals = () => initReveals();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(startReveals, startReveals);
     else addEventListener("load", startReveals);

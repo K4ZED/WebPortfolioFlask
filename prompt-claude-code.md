@@ -1,6 +1,6 @@
 # Task
 
-This folder is my existing portfolio website (live at https://portfolio-kazed.my.id/, Flask-based). Replace its homepage with a new design: a personal portfolio one-pager for **Kenza Athallah**.
+This folder is my existing portfolio website (live at https://kenzaathallah.cv/, Flask-based). Replace its homepage with a new design: a personal portfolio one-pager for **Kenza Athallah**.
 
 Follow the **Design & Motion Spec** at the bottom of this file exactly for layout, CSS values, fonts, colors and animation. That spec was written for an invented persona ("Marcus Vane"). **Ignore all of its copy, names, numbers and asset URLs.** Use only the content in the **Content** section below. If the two conflict, Content wins.
 
@@ -10,7 +10,7 @@ Before writing anything:
 3. Propose where the new page goes so the `/` route serves it, and wait for my OK before changing routes or deploy config.
 
 Integration:
-- Keep the existing `static/img/` and `static/cv/` files. Reference them with local paths (`url_for('static', ...)` if it's a Jinja template, or `/static/...`) instead of the full https://portfolio-kazed.my.id URLs listed below.
+- Keep the existing `static/img/` and `static/cv/` files. Reference them with local paths (`url_for('static', ...)` if it's a Jinja template, or `/static/...`) instead of the full https://kenzaathallah.cv URLs listed below.
 - The page itself stays self-contained: its CSS and JS inline in the one template. If it's a Jinja template, make sure `{{ }}` / `{% %}` in the JS (template literals with `${}` are fine) don't clash with Jinja; wrap scripts in `{% raw %}` where needed.
 - Don't touch other routes or pages unless I ask.
 
@@ -31,7 +31,7 @@ The surname is longer than the spec's, so make sure the hero name fits on mobile
 **Hero**
 - Role lines: `Data Analyst`, `Data Science`, `Backend Dev`, `Designer`
 - Description: "Data Science student at Universitas Sebelas Maret, based in Sukoharjo. I turn raw data into models, dashboards and backends people can actually use."
-- Portrait: use an `<img>` (no video): `https://portfolio-kazed.my.id/static/img/Ken.png`, bare LiquidImage mode.
+- Portrait: use an `<img>` (no video): `https://kenzaathallah.cv/static/img/Ken.png`, bare LiquidImage mode.
 
 **Marquee words:** Data Analysis, Machine Learning, Backend Development, Data Visualization, Graphic Design
 
@@ -62,9 +62,9 @@ The surname is longer than the spec's, so make sure the hero name fits on mobile
 **Clients (spec's Voices section, same interaction)**
 - Eyebrow: `Clients`, heading: "Who I've designed for."
 - Items (text / name / sector / logo):
-  1. Visual assets for events, built to look good on a poster and on a phone screen. / Wonderland / Entertainment & Events / https://portfolio-kazed.my.id/static/img/Wonderland.png
-  2. Promotional and branding materials for retail and supermarket campaigns. / Luwes Group / Retail & Supermarket / https://portfolio-kazed.my.id/static/img/Luwes%20Group.png
-  3. Visual content for apparel branding, keeping the look consistent across every drop. / Cardinal / Fashion & Apparel / https://portfolio-kazed.my.id/static/img/Cardinal.png
+  1. Visual assets for events, built to look good on a poster and on a phone screen. / Wonderland / Entertainment & Events / https://kenzaathallah.cv/static/img/Wonderland.png
+  2. Promotional and branding materials for retail and supermarket campaigns. / Luwes Group / Retail & Supermarket / https://kenzaathallah.cv/static/img/Luwes%20Group.png
+  3. Visual content for apparel branding, keeping the look consistent across every drop. / Cardinal / Fashion & Apparel / https://kenzaathallah.cv/static/img/Cardinal.png
 - No curly quotes around the text. Footer line: `Name / Sector`. Logos use `object-fit:contain` with some padding.
 
 **Contact**
@@ -72,7 +72,7 @@ The surname is longer than the spec's, so make sure the hero name fits on mobile
 - Body: "I'm open to internships, freelance work and collaborations. Send me a message and I'll get back to you."
 - Email: kenzaathallah.wijaya@gmail.com
 - Signature tagline: `Designed & built by Kazed.`
-- Links: GitHub → https://github.com/K4ZED · LinkedIn → https://linkedin.com/in/kenzaathallah · Download CV → https://portfolio-kazed.my.id/static/cv/CV_Kenza_ENG.pdf
+- Links: GitHub → https://github.com/K4ZED · LinkedIn → https://linkedin.com/in/kenzaathallah · Download CV → https://kenzaathallah.cv/static/cv/CV_Kenza_ENG.pdf
 
 ---
 

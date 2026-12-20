@@ -1,0 +1,200 @@
+/* Palet dan huruf dipinjam dari kenzaathallah.cv supaya demo terasa satu keluarga dengan portofolio.
+   Teks redup memakai #9a988f, bukan #807f78 milik situs, karena #807f78 hanya 4,45:1 di atas --permukaan-2. */
+:root {
+  --latar: #08080a;
+  --teks: #f3f1ea;
+  --permukaan: #111114;
+  --permukaan-2: #17171b;
+  --redup: #9a988f;
+  --garis: rgba(243, 241, 234, 0.12);
+  --garis-kuat: rgba(243, 241, 234, 0.28);
+  --aksen: #ff3b1d;
+  --aksen-2: #ff6a3d;
+  --display: "Anton", "Arial Narrow", sans-serif;
+  --sans: "Onest", system-ui, sans-serif;
+  --tepi: clamp(1rem, 4vw, 2.5rem);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--latar);
+  color: var(--teks);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+a { color: var(--teks); text-underline-offset: 0.2em; text-decoration-color: var(--aksen); }
+a:hover { color: var(--aksen-2); }
+
+a[href], button:not(:disabled), summary, select, label[for] { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+:focus-visible { outline: 2px solid var(--aksen); outline-offset: 3px; }
+
+/* Kepala: judul display seperti situs portofolio, nav berisi jangkar ke bagian yang ada */
+.kepala {
+  display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: end; justify-content: space-between;
+  padding: clamp(1.5rem, 4vw, 2.5rem) var(--tepi) 1.5rem;
+  max-width: 82rem; margin: 0 auto;
+}
+h1 {
+  margin: 0; font-family: var(--display); font-weight: 400;
+  font-size: clamp(2.25rem, 6vw, 4rem); line-height: 0.95; letter-spacing: 0.01em;
+}
+.pengantar { margin: 0.75rem 0 0; color: var(--redup); max-width: 46ch; }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0; padding: 0; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--redup); }
+nav a:hover { color: var(--teks); }
+
+main { max-width: 82rem; margin: 0 auto; padding: 0 var(--tepi); }
+
+/* Alat: kamera jadi bidang terbesar, panel huruf di sampingnya */
+.alat {
+  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(18rem, 1fr);
+  gap: clamp(1rem, 3vw, 2.5rem); align-items: start;
+}
+
+.panggung {
+  position: relative; aspect-ratio: 4 / 3; width: 100%;
+  background: var(--permukaan); border: 1px solid var(--garis); border-radius: 10px; overflow: hidden;
+}
+/* Video dan kanvas memakai kotak dan object-fit yang sama supaya titik tangan jatuh tepat di atas tangan.
+   Keduanya dicerminkan agar terasa seperti melihat cermin; model tetap membaca bingkai asli. */
+.panggung video, .panggung canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; transform: scaleX(-1);
+}
+
+.layar {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  gap: 0.75rem; padding: clamp(1.25rem, 5vw, 3rem); background: var(--permukaan);
+}
+.layar[hidden] { display: none; }
+.layar-judul { margin: 0; font-family: var(--display); font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1; }
+.layar-isi { margin: 0; color: var(--redup); max-width: 42ch; }
+.layar[data-keadaan="galat"] .layar-judul { color: var(--aksen-2); }
+.layar[data-keadaan="memuat"] .tombol { display: none; }
+
+/* Panel */
+.panel { display: flex; flex-direction: column; gap: 1.75rem; min-width: 0; }
+.label { margin: 0 0 0.5rem; font-size: 0.875rem; color: var(--redup); }
+
+.bacaan { border-bottom: 1px solid var(--garis); padding-bottom: 1.25rem; }
+/* Satu titik fokus: huruf terbaca, besar dengan Anton seperti judul besar di portofolio */
+.huruf {
+  display: block; margin: 0; font-family: var(--display); font-size: clamp(6rem, 16vw, 10.5rem); line-height: 1;
+  min-height: 1em; color: var(--teks);
+}
+.huruf.redup { color: var(--redup); }
+.tahan { height: 6px; background: var(--garis); border-radius: 3px; overflow: hidden; margin-top: 0.75rem; }
+/* Aksen dipakai untuk satu arti saja: sesuatu sedang terbaca dari tangan (garis tahan, titik tangan, tombol mulai) */
+.tahan-isi { height: 100%; width: 0; background: var(--aksen); }
+.tahan-isi.selesai { background: var(--teks); }
+.petunjuk { margin: 0.75rem 0 0; color: var(--redup); min-height: 3.2em; }
+
+/* Tinggi tiga baris dipesan tetap, supaya kotak Teks tidak melompat setiap tangan muncul atau hilang */
+.daftar-kandidat {
+  list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem;
+  align-content: start; min-height: calc(3 * 1.75rem + 2 * 0.5rem);
+}
+.daftar-kandidat li { display: grid; grid-template-columns: 2.25rem 1fr 3.5rem; align-items: center; gap: 0.75rem; min-height: 1.75rem; }
+.daftar-kandidat li.kosong { display: block; color: var(--redup); }
+.k-huruf { font-family: var(--display); font-size: 1.5rem; line-height: 1; }
+.k-batang { height: 4px; background: var(--garis); border-radius: 2px; overflow: hidden; }
+.k-batang span { display: block; height: 100%; background: var(--teks); }
+.k-angka { text-align: right; font-variant-numeric: tabular-nums; color: var(--redup); }
+
+.teks-isi {
+  display: block; min-height: 4.5rem; padding: 0.75rem 1rem;
+  background: var(--permukaan); border: 1px solid var(--garis); border-radius: 8px;
+  font-family: var(--display); font-size: 2rem; line-height: 1.2; letter-spacing: 0.04em;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.teks-isi.kosong { font-family: var(--sans); font-size: 1rem; letter-spacing: 0; color: var(--redup); }
+
+.baris-tombol { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+
+.tombol {
+  min-height: 44px; padding: 0 1rem; border-radius: 8px;
+  border: 1px solid var(--garis-kuat); background: transparent; color: var(--teks);
+  font: 500 1rem/1 var(--sans);
+}
+.tombol:hover:not(:disabled) { background: var(--permukaan-2); border-color: var(--teks); }
+.tombol:active:not(:disabled) { background: var(--latar); }
+.tombol:disabled { border-style: dashed; color: var(--redup); }
+.tombol-utama { background: var(--aksen); border-color: var(--aksen); color: var(--latar); font-weight: 600; }
+.tombol-utama:hover:not(:disabled) { background: var(--aksen-2); border-color: var(--aksen-2); }
+.tombol-utama:active:not(:disabled) { background: var(--aksen); box-shadow: inset 0 0 0 2px var(--latar); }
+.tombol-utama:disabled { background: transparent; border-color: var(--garis-kuat); }
+.tombol-matikan { align-self: flex-start; }
+.tombol[hidden] { display: none; }
+
+.kabar { margin: 0.5rem 0 0; min-height: 1.6em; font-size: 0.9375rem; color: var(--redup); }
+
+/* Catatan: teks biasa tanpa kartu, panjangnya memang berbeda-beda */
+.catatan {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 3rem);
+  margin-top: clamp(3rem, 7vw, 5rem); padding-top: 2rem; border-top: 1px solid var(--garis);
+}
+h2 { margin: 0 0 0.75rem; font-family: var(--display); font-weight: 400; font-size: 1.75rem; line-height: 1.1; letter-spacing: 0.01em; }
+.catatan ol, .catatan ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.6rem; }
+.catatan li::marker { color: var(--redup); }
+section[id] { scroll-margin-top: 1rem; }
+
+.rekam { margin-top: 3rem; border-top: 1px solid var(--garis); }
+.rekam summary { display: flex; align-items: center; gap: 0.75rem; min-height: 44px; padding: 1.25rem 0; list-style: none; }
+.rekam summary::-webkit-details-marker { display: none; }
+.rekam summary::before { content: "+"; font: 400 1.75rem/1 var(--display); color: var(--redup); width: 1.25rem; }
+.rekam details[open] summary::before { content: "\2212"; }
+.rekam summary h2 { margin: 0; }
+/* hanya untuk perangkat dengan hover sungguhan, supaya warna tidak menempel setelah diketuk di layar sentuh */
+@media (hover: hover) { .rekam summary:hover h2 { color: var(--aksen-2); } }
+.rekam-isi { padding-bottom: 2rem; max-width: 52rem; }
+.rekam-isi > p:first-child { margin-top: 0; color: var(--redup); }
+.rekam-isian { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; margin-top: 1rem; }
+/* turun setinggi label (0.875rem x 1.6 + jarak 0.35rem) supaya sejajar dengan kotak isian */
+.rekam-isian > .tombol { margin-top: 1.75rem; }
+.isian { display: flex; flex-direction: column; gap: 0.35rem; }
+.isian label { font-size: 0.875rem; color: var(--redup); }
+.isian select, .isian input {
+  min-height: 44px; padding: 0 0.75rem; border-radius: 8px; border: 1px solid var(--garis-kuat);
+  background: var(--permukaan); color: var(--teks); font: 1rem var(--sans);
+}
+.isian select { min-width: 6rem; }
+.isian input { width: 12rem; }
+.isian select:hover, .isian input:hover { border-color: var(--teks); }
+.ket { margin: 0; font-size: 0.8125rem; color: var(--redup); }
+.rekam-ringkas { margin: 0.25rem 0 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+.kaki {
+  max-width: 82rem; margin: 3rem auto 0; padding: 2rem var(--tepi) 3rem;
+  border-top: 1px solid var(--garis); color: var(--redup); font-size: 0.9375rem;
+}
+.kaki p { margin: 0 0 0.5rem; max-width: 80ch; }
+.kaki a { color: var(--redup); }
+.kaki a:hover { color: var(--teks); }
+
+@media (max-width: 960px) {
+  .alat { grid-template-columns: minmax(0, 1fr); }
+  .catatan { grid-template-columns: minmax(0, 1fr); }
+  .panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; }
+  .teks, .tombol-matikan { grid-column: 1 / -1; }
+  .bacaan { border-bottom: 0; padding-bottom: 0; }
+}
+@media (max-width: 560px) {
+  .panel { display: flex; }
+  .huruf { font-size: 7rem; }
+  .bacaan { display: grid; grid-template-columns: auto 1fr; column-gap: 1.25rem; align-items: center; }
+  .bacaan .label { grid-column: 1 / -1; }
+  .bacaan .huruf { grid-row: 2 / span 2; }
+  .bacaan .tahan { margin-top: 0; align-self: end; }
+  .bacaan .petunjuk { min-height: 4.8em; align-self: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

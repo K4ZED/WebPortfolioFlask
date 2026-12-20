@@ -1,5 +1,6 @@
 .venv
 __pycache__
-.gitignore
+.pytest_cache
+build/
 .claude
 _test_bot.py
