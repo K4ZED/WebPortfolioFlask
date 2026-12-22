@@ -195,6 +195,16 @@ section[id] { scroll-margin-top: 1rem; }
   .bacaan .petunjuk { min-height: 4.8em; align-self: start; }
 }
 
+/* Telepon miring (tinggi 360 sampai 430px): kamera 4:3 selebar layar setinggi 580px, jadi kamera dan huruf
+   yang terbaca tidak muat bersamaan. Kamera di kiri dan menempel saat panel di kanan digulir. */
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 1100px) {
+  .alat { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem; }
+  .panggung { position: sticky; top: 0.75rem; max-height: calc(100svh - 1.5rem); }
+  .panel { display: flex; gap: 1.25rem; }
+  .huruf { font-size: 5rem; }
+  .kepala { padding-top: 1rem; padding-bottom: 1rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }

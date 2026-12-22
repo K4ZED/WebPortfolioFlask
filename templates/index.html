@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Kenza Athallah | Portfolio</title>
   <meta name="description" content="Portfolio of Kenza Athallah: AI Specialist and Data Science student building machine learning, computer vision and LLM projects, plus fullstack apps and data analysis." />
   <meta name="theme-color" content="#08080a" />
@@ -46,7 +46,7 @@
       --font-display: "Anton", sans-serif;
       --font-sans: "Onest", sans-serif;
 
-      --fs-hero: 28rem;     --lh-hero: 0.78;
+      --fs-hero: 28rem;     --lh-hero: 0.94; /* Anton's capitals are about 0.86em tall: lower and the two lines collide */
       --fs-mega: 13rem;     --lh-mega: 0.86;
       --fs-display: 7.5rem; --lh-display: 0.9;
       --fs-h1: 5rem;        --lh-h1: 0.95;
@@ -66,10 +66,12 @@
     html { font-size: 16px; background: #08080a; }
     @media (max-width: 1920px) { html { font-size: 0.833333vw; } }
     @media (max-width: 1440px) { html { font-size: 1.111111vw; } }
-    @media (max-width: 1024px) { html { font-size: 1.5625vw; } }
+    /* Touch screens never go below 14px: a tablet is held at arm's length, so type cannot shrink with the width */
+    @media (max-width: 1440px) and (pointer: coarse) { html { font-size: max(14px, 1.111111vw); } }
+    @media (max-width: 1024px) { html { font-size: clamp(15px, 1.5625vw, 16px); } }
     @media (max-width: 640px) {
-      html { font-size: 4.444444vw; }
-      :root { --gutter: 16px; }
+      html { font-size: clamp(15px, 4.1vw, 16px); }
+      :root { --gutter: 16px; --section: 4.5rem; }
     }
 
     /* ───────────── Reset ───────────── */
@@ -217,7 +219,7 @@
     @media (min-width: 640px) { .logo__name { display: inline; } }
 
     .nav-links { display: none; gap: 2.5rem; }
-    @media (min-width: 768px) { .nav-links { display: flex; } }
+    @media (min-width: 900px) { .nav-links { display: flex; } }
     .nav-link {
       position: relative;
       font-size: var(--fs-eyebrow); line-height: var(--lh-eyebrow); font-weight: 500;
@@ -236,7 +238,7 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.375rem;
       width: 2.5rem; height: 2.5rem;
     }
-    @media (min-width: 768px) { .burger { display: none; } }
+    @media (min-width: 900px) { .burger { display: none; } }
     .burger span {
       display: block; height: 0.125rem; width: 1.5rem; background: var(--foreground);
       transition: transform 420ms var(--expo), opacity 300ms var(--out);
@@ -270,7 +272,7 @@
       transition-delay: calc(120ms + var(--i) * 60ms);
     }
     .mobile-menu a:active { color: var(--accent); }
-    @media (min-width: 768px) { .mobile-menu { display: none; } }
+    @media (min-width: 900px) { .mobile-menu { display: none; } }
 
     /* ───────────── 3) Hero ───────────── */
     .hero {
@@ -569,7 +571,7 @@
     .gh__months { position: relative; height: 1.25rem; margin-left: calc(2rem + var(--gap)); }
     .gh__month {
       position: absolute; top: 0;
-      font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+      font-size: max(0.6875rem, 11px); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
     }
     .gh__row { display: flex; gap: var(--gap); }
     .gh__wd {
@@ -745,6 +747,235 @@
 
     :focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
 
+    /* ───────────── Device fit ─────────────
+       The rules above scale by width only. These cover what width cannot: notches and rounded
+       corners, iOS text inflation, the fixed header over content, finger-sized targets, a phone
+       on its side (360 to 430px tall), a dual-screen hinge, and tablets. */
+    :root {
+      --pad-l: max(var(--gutter), env(safe-area-inset-left, 0px));
+      --pad-r: max(var(--gutter), env(safe-area-inset-right, 0px));
+    }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    .section, .contact { padding-left: var(--pad-l); padding-right: var(--pad-r); }
+    .site-nav { padding-left: var(--pad-l); padding-right: var(--pad-r); padding-top: calc(1.5rem + env(safe-area-inset-top, 0px)); }
+    .mobile-menu { padding-left: var(--pad-l); padding-right: var(--pad-r); }
+    .hero__top { padding-left: var(--pad-l); padding-right: var(--pad-r); }
+    .hero__cue { left: var(--pad-l); }
+    .hero__top { padding-top: calc(7rem + env(safe-area-inset-top, 0px)); }
+    @media (min-width: 640px) { .hero__top { padding-top: calc(8rem + env(safe-area-inset-top, 0px)); } }
+    .footer-bar { padding-bottom: max(3rem, calc(env(safe-area-inset-bottom, 0px) + 1.5rem)); }
+
+    /* The header is fixed, so while scrolling page text ran under the logo and the links. One
+       backed bar (the only blurred element on the page) keeps them legible. */
+    .site-nav {
+      background: rgba(8, 8, 10, 0.9);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    }
+
+    /* Finger targets: the visible text keeps its size, the hit area grows to 44px */
+    @media (pointer: coarse) {
+      .logo { min-height: 44px; min-width: 44px; }
+      .contact__mail { min-height: 44px; align-items: center; }
+      a.venture__tag, .gh__link { position: relative; }
+      a.venture__tag::before, .gh__link::before { content: ""; position: absolute; inset: -16px -8px; }
+    }
+
+    /* A tight bar on small screens: the 1.5rem desktop padding made it 20% of a landscape phone */
+    @media (max-width: 1024px) {
+      .site-nav { padding-top: calc(0.875rem + env(safe-area-inset-top, 0px)); padding-bottom: 0.875rem; }
+    }
+
+    /* Portrait tablets and foldables: at the larger root size "Systems Engineer" wrapped to two lines */
+    @media (min-width: 640px) and (max-width: 899px) and (orientation: portrait) {
+      .hero__roles { font-size: 2.5rem; white-space: nowrap; }
+      .hero__desc { max-width: 18rem; }
+    }
+
+    /* Narrow portrait phones: the role list and description can be taller than the screen on a
+       320px wide device, so the hero reserves room for the name instead of letting them overlap */
+    @media (max-width: 639px) and (orientation: portrait) {
+      .hero__top { padding-bottom: calc(min(var(--fs-mega), 23vw) * 2 + 6rem); }
+    }
+
+    /* Type scale for touch sizes. The desktop tokens put 23px body text, 85px headlines and
+       127px numbers on a 390px phone; a small screen needs its own, smaller steps. */
+    @media (min-width: 640px) and (max-width: 1024px) {
+      :root { --fs-display: 5.5rem; --fs-h1: 3.75rem; --fs-h2: 2.75rem; --fs-h3: 1.5rem; --fs-lead: 1.1875rem; }
+      .contact .heading { font-size: 4rem; }
+      .contact__mail { font-size: clamp(1.5rem, 4.2vw, 2.5rem); }
+      .voices__figure-wrap .liquid { aspect-ratio: 1; }
+      .voices__figure-wrap .liquid--contain .liquid-media img { padding: 8%; }
+    }
+    /* Held upright, the whole name shows above the scroll cue instead of fading out at the bottom */
+    @media (max-width: 1024px) and (orientation: portrait) {
+      .hero__name { z-index: 25; bottom: 4.75rem; transform: none; }
+      .hero__base { height: 18vh; }
+    }
+    /* Tablets on their side and desktops: sized by width alone, the name reached 441px on a
+       1920px screen and ran into the roles above and the scroll cue below. It now also fits the
+       height left under them (about 28rem of padding, role list and cue). */
+    @media (min-width: 900px) and (orientation: landscape) {
+      .hero__name {
+        z-index: 25; bottom: 4.75rem; transform: none;
+        font-size: min(var(--fs-hero), 23vw, calc((100svh - 28rem) / 1.9));
+      }
+      .hero__base { height: 18vh; }
+    }
+    /* A short window has no room to stack them: roles and description go left, the name right */
+    @media (min-width: 900px) and (max-height: 850px) and (orientation: landscape) {
+      .hero { --split: 44%; --name-left: 44%; }
+      .hero__top { flex-direction: column; align-items: flex-start; gap: 1.5rem; width: var(--split); padding-right: 1rem; }
+      .hero__desc { text-align: left; }
+      .hero__name {
+        inset-inline: var(--name-left) var(--pad-r); align-items: flex-end; bottom: 2rem;
+        font-size: min(var(--fs-hero), calc((100svh - 12rem) / 1.9), calc((56vw - var(--pad-r) - 1rem) / 3.55));
+      }
+    }
+    @media (max-width: 639px) {
+      :root {
+        --fs-display: 3.5rem; --fs-h1: 2.75rem; --fs-h2: 2.25rem; --fs-h3: 1.25rem;
+        --fs-lead: 1.0625rem; --fs-body: 1rem;
+      }
+      .hero__roles { font-size: 1.75rem; }
+      .heading { margin-top: 1rem; }
+      .story { gap: 2.5rem; }
+      .story__body { margin-top: 1.25rem; }
+      .marquee { padding-block: 1.25rem; }
+      .principle { column-gap: 1rem; padding: 1.5rem 0; }
+      .featured__tabs { margin: 1.25rem 0 2.5rem; }
+      .ventures__grid { margin-top: 2.5rem; row-gap: 3rem; }
+      .ventures__more { margin-top: 3rem; }
+      .stats { margin-top: 2.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat { padding: 1.5rem 0; gap: 0.5rem; }
+      .stat:nth-child(2n) { border-left: 1px solid var(--line); padding-left: 1.25rem; }
+      .gh { margin-top: 2.5rem; }
+      .voices__body { margin-top: 2.5rem; gap: 2rem; }
+      .voice-btn { padding: 1.125rem 0; }
+      .voices__figure-wrap .liquid { aspect-ratio: 16 / 9; }
+      .voices__figure-wrap .liquid--contain .liquid-media img { padding: 7%; }
+      /* The address has 31 characters: sized to stay on one line down to 360px */
+      .contact__mail { font-size: clamp(0.9375rem, 4.6vw, 1.25rem); }
+    }
+    /* Small labels that the desktop sizes leave too big or too small on a touch screen */
+    @media (max-width: 1024px) {
+      .stat dt { font-size: var(--fs-eyebrow); line-height: 1.4; }
+      .gh__wd, .gh__legend { font-size: max(0.6875rem, 11px); }
+    }
+    /* Phones and tablets: project cards get a shorter image, and the tools and link move under
+       the description instead of squeezing it into a narrow column */
+    @media (max-width: 1024px), (orientation: landscape) and (max-height: 560px) and (max-width: 1100px) {
+      .venture .liquid { aspect-ratio: 2 / 1; }
+      .venture .liquid-placeholder span { font-size: min(2.25rem, 12cqi); }
+      .venture__row { flex-direction: column; align-items: stretch; gap: 0.75rem; margin-top: 1rem; padding-top: 1rem; }
+      .venture__meta {
+        max-width: none; text-align: left;
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.25rem;
+      }
+      .venture__tag { margin-top: 0; }
+    }
+
+    .site-header { transition: transform 320ms var(--out); }
+    .site-header:focus-within { transform: none; }
+
+    /* Phone on its side, or the first screen of a dual-screen device in landscape.
+       100vh is only 360 to 430px here, so the 4-line role list, the description and the
+       two-line name cannot be stacked. Roles and description go left, the name goes right. */
+    @media (orientation: landscape) and (max-height: 560px) and (max-width: 1100px) {
+      html { font-size: 15px; }
+      :root {
+        --gutter: 1.75rem; --section: 3.5rem;
+        --fs-h1: 2.75rem; --fs-h2: 2.125rem; --fs-h3: 1.25rem; --fs-display: 3.5rem; --fs-lead: 1.125rem;
+      }
+      .contact .heading { font-size: 3rem; }
+
+      .site-nav { padding-top: max(0.375rem, env(safe-area-inset-top, 0px)); padding-bottom: 0.375rem; }
+      .logo__mark { width: 2.25rem; height: 2.25rem; }
+      .logo__name { display: none; }
+      .nav-links { gap: 1.5rem; }
+      .site-header.is-tucked { transform: translateY(-100%); }
+
+      .mobile-menu { padding-top: calc(3.5rem + env(safe-area-inset-top, 0px)); padding-bottom: 1rem; overflow-y: auto; }
+      .mobile-menu ul { display: grid; grid-template-columns: repeat(2, max-content); gap: 0.25rem 3rem; }
+      .mobile-menu a { font-size: 2.25rem; }
+
+      .hero { --split: 46%; --name-left: 46%; }
+      .hero__top {
+        flex-direction: column; align-items: flex-start; gap: 0.875rem;
+        width: var(--split); padding-top: calc(4.25rem + env(safe-area-inset-top, 0px)); padding-right: 1rem;
+      }
+      .hero__roles { font-size: clamp(1.125rem, 6.4svh, 1.625rem); }
+      .hero__desc { font-size: 0.9375rem; line-height: 1.5; max-width: 24rem; text-align: left; }
+      .hero__name {
+        z-index: 10; inset-inline: var(--name-left) var(--pad-r);
+        bottom: 1rem; transform: none; align-items: flex-end;
+        font-size: min(var(--fs-mega), 14vw, calc((100svh - 4rem) / 2), calc((54vw - var(--pad-r) - 1rem) / 3.6));
+      }
+      .hero__base { height: 14svh; }
+      .hero__cue { bottom: 1rem; }
+
+      .section-head { gap: 1rem; }
+      .heading { margin-top: 1rem; }
+      .story { gap: 2rem; }
+      .story__body { margin-top: 1.25rem; }
+      .principle { padding: 1.25rem 0; }
+      .featured__tabs { margin: 1rem 0 2rem; }
+      .ventures__grid { margin-top: 2.5rem; row-gap: 2.5rem; }
+      .ventures__grid > li:nth-child(even) { margin-top: 3rem; }
+      .ventures__more { margin-top: 3rem; }
+      .stats { margin-top: 2.5rem; }
+      .stat { padding: 1.5rem 0; gap: 0.5rem; }
+      .gh { margin-top: 2.5rem; }
+      .voices__body { margin-top: 2.5rem; gap: 2rem; }
+      .voice-btn { padding: 1.125rem 0; }
+      .voices__figure-wrap { width: 12rem; }
+      .contact__mail { font-size: 1.5rem; }
+      .footer-bar { margin-top: 3rem; padding-top: 2rem; gap: 1.5rem; }
+    }
+    @media (orientation: landscape) and (max-height: 340px) and (max-width: 1100px) {
+      .hero__desc { font-size: 0.875rem; line-height: 1.4; }
+    }
+    @media (orientation: landscape) and (max-height: 560px) and (min-width: 720px) and (max-width: 1100px) {
+      .nav-links { display: flex; }
+      .burger, .mobile-menu { display: none; }
+      .story { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+      .story__left { grid-column: span 6; }
+      .story__right { grid-column: span 6; padding-top: 0; }
+      .voices__body { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+      .voices__list { grid-column: span 5; }
+      .voices__panel { grid-column: span 7; }
+      .footer-bar { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .footer-bar__sig { grid-column: span 6; }
+      .footer-bar__social { grid-column: span 3; }
+      .footer-bar__copy { grid-column: span 3; text-align: right; }
+      .footer-bar__social ul { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 1.5rem; }
+      .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .stat:nth-child(2n) { border-left: 0; padding-left: 0; }
+      .stat:not(:nth-child(4n + 1)) { border-left: 1px solid var(--line); padding-left: 1.25rem; }
+    }
+    @media (orientation: landscape) and (max-height: 560px) and (min-width: 900px) and (max-width: 1100px) {
+      .logo__name { display: inline; }
+    }
+
+    /* Dual-screen device spanned across the hinge (for example Surface Duo, 1114px wide).
+       Columns are cut to the two screens so no text sits under the hinge; the hero uses the
+       same left and right split as a phone on its side. */
+    @media (horizontal-viewport-segments: 2) {
+      :root { --fold: calc(env(viewport-segment-left 1 0, 0px) - env(viewport-segment-right 0 0, 0px)); }
+      .story, .voices__body { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--fold); }
+      .story__left, .story__right, .voices__list, .voices__panel { grid-column: auto; }
+      .ventures__grid { column-gap: var(--fold); }
+      .hero { --split: env(viewport-segment-right 0 0, 46%); --name-left: env(viewport-segment-left 1 0, 46%); }
+      .hero__top {
+        flex-direction: column; align-items: flex-start; gap: 0.875rem; width: var(--split);
+        padding-right: 1rem;
+      }
+      .hero__desc { text-align: left; }
+      .hero__name {
+        inset-inline: var(--name-left) var(--pad-r);
+        align-items: flex-end; font-size: min(var(--fs-mega), 12.6vw);
+      }
+    }
+
     /* ───────────── Reduced motion ───────────── */
     @media (prefers-reduced-motion: reduce) {
       .preloader { display: none; }
@@ -756,6 +987,7 @@
       [data-split]:not(.is-split) { visibility: visible; }
       .rotator__item:first-child .rotator__text { transform: none !important; opacity: 1 !important; animation: none !important; }
       .rotator__toggle { display: none; }
+      .site-header { transition: none; }
     }
   </style>
 {% endraw %}
@@ -1983,7 +2215,21 @@
       };
       burger.addEventListener("click", () => setMenu(burger.getAttribute("aria-expanded") !== "true"));
       addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("is-open")) setMenu(false); });
-      addEventListener("resize", () => { if (innerWidth >= 768 && menu.classList.contains("is-open")) setMenu(false); });
+      // the burger is hidden once the layout switches to the full nav, and the menu has to close with it
+      addEventListener("resize", () => {
+        if (getComputedStyle(burger).display === "none" && menu.classList.contains("is-open")) setMenu(false);
+      });
+
+      // On a phone on its side the bar takes 15% of the screen: tuck it away while scrolling down, bring it back on the way up
+      const header = $(".site-header");
+      const shortMQ = matchMedia("(orientation: landscape) and (max-height: 560px) and (max-width: 1100px)");
+      let lastY = scrollY;
+      addEventListener("scroll", () => {
+        const y = scrollY;
+        const tuck = shortMQ.matches && !menu.classList.contains("is-open") && y > 120 && y > lastY + 2;
+        if (tuck || !shortMQ.matches || y < lastY - 2 || y <= 120) header.classList.toggle("is-tucked", tuck);
+        lastY = y;
+      }, { passive: true });
 
       $$('a[href^="#"]').forEach((a) => {
         a.addEventListener("click", (e) => {
