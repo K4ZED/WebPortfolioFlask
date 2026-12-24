@@ -13,16 +13,19 @@
   <meta property="og:url" content="{{ site_url }}/" />
   <meta property="og:title" content="Kenza Athallah | Portfolio" />
   <meta property="og:description" content="AI Specialist · Systems Engineer · Fullstack Developer · Data Analyst" />
-  <meta property="og:image" content="{{ site_url }}/static/img/Ken.png" />
+  <meta property="og:image" content="{{ site_url }}/static/img/logo/og-image-1200x630.png" />
   <meta property="og:locale" content="en_US" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Kenza Athallah | Portfolio" />
   <meta name="twitter:description" content="AI Specialist · Systems Engineer · Fullstack Developer · Data Analyst" />
-  <meta name="twitter:image" content="{{ site_url }}/static/img/Ken.png" />
+  <meta name="twitter:image" content="{{ site_url }}/static/img/logo/og-image-1200x630.png" />
 
-  <link rel="icon" type="image/jpeg" href="{{ url_for('static', filename='img/favicon-64.jpg') }}" />
+  <link rel="icon" href="{{ url_for('static', filename='img/logo/favicon.ico') }}" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo/favicon.svg') }}" />
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/logo/apple-touch-icon.png') }}" />
+  <link rel="manifest" href="{{ url_for('static', filename='img/logo/site.webmanifest') }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -206,11 +209,8 @@
     .logo__mark {
       display: grid; place-items: center;
       width: 2.5rem; height: 2.5rem; border-radius: 9999px;
-      border: 1px solid var(--line-strong);
-      font-weight: 600; letter-spacing: -0.01em; font-size: 0.9375rem;
-      overflow: hidden; background: var(--surface);
     }
-    .logo__mark img { width: 100%; height: 100%; object-fit: cover; }
+    .logo__mark img { width: 100%; height: 100%; }
     .logo__name {
       display: none;
       font-size: var(--fs-eyebrow); font-weight: 500; text-transform: uppercase;
@@ -989,6 +989,16 @@
       .rotator__toggle { display: none; }
       .site-header { transition: none; }
     }
+    /* Tech stack: logos sit on a light tile so black marks stay visible on the dark page */
+    .stack .heading { margin-top: 1.5rem; margin-bottom: 3rem; }
+    .stack__group { display: grid; gap: 1rem; padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    @media (min-width: 900px) { .stack__group { grid-template-columns: 14rem 1fr; gap: 2rem; } }
+    .stack__title { font-size: var(--fs-eyebrow); font-weight: 500; text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted); }
+    .stack__list { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+    .stack__item { display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0.375rem 0.875rem 0.375rem 0.375rem; border: 1px solid var(--line-strong); border-radius: 0.5rem; font-size: 0.9375rem; }
+    .stack__item:not(:has(img)) { padding-left: 0.875rem; }
+    .stack__logo { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 0.25rem; background: var(--foreground); }
+    .stack__logo img { width: 1.25rem; height: 1.25rem; object-fit: contain; }
   </style>
 {% endraw %}
   <noscript>
@@ -1026,7 +1036,7 @@
     </div>
     <nav class="site-nav" aria-label="Primary">
       <a class="logo" href="#top" aria-label="Kenza Athallah, back to top">
-        <span class="logo__mark"><img src="{{ url_for('static', filename='img/Ken-avatar.jpg') }}" alt="" width="40" height="40" /></span>
+        <span class="logo__mark"><img src="{{ url_for('static', filename='img/logo/mark.svg') }}" alt="" width="40" height="40" /></span>
         <span class="logo__name">Kenza Athallah</span>
       </a>
       <ul class="nav-links">
@@ -1722,6 +1732,95 @@
       </ul>
       <div class="ventures__more">
         <button class="more-btn" id="moreProjects" type="button" aria-controls="ventureGrid" aria-expanded="false">Show all projects <span aria-hidden="true">+12</span></button>
+      </div>
+    </section>
+
+    <!-- Tech stack -->
+    <section class="section stack" id="stack">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Tech Stack</p>
+          <h2 class="heading heading--tight" data-split>What I build with.</h2>
+        </div>
+      </div>
+
+      <div class="stack__group fade-up">
+        <h3 class="stack__title">Languages</h3>
+        <ul class="stack__list">
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/python/python-original.svg" alt="" width="20" height="20" loading="lazy" /></span>Python</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/javascript/javascript-original.svg" alt="" width="20" height="20" loading="lazy" /></span>JavaScript</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/typescript/typescript-original.svg" alt="" width="20" height="20" loading="lazy" /></span>TypeScript</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/php/php-original.svg" alt="" width="20" height="20" loading="lazy" /></span>PHP</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/java/java-original.svg" alt="" width="20" height="20" loading="lazy" /></span>Java</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/c/c-original.svg" alt="" width="20" height="20" loading="lazy" /></span>C</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/cplusplus/cplusplus-original.svg" alt="" width="20" height="20" loading="lazy" /></span>C++</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/r/r-original.svg" alt="" width="20" height="20" loading="lazy" /></span>R</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/rust/rust-original.svg" alt="" width="20" height="20" loading="lazy" /></span>Rust</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/html5/html5-original.svg" alt="" width="20" height="20" loading="lazy" /></span>HTML</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/css3/css3-original.svg" alt="" width="20" height="20" loading="lazy" /></span>CSS</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/bash/bash-original.svg" alt="" width="20" height="20" loading="lazy" /></span>Bash</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/powershell/powershell-original.svg" alt="" width="20" height="20" loading="lazy" /></span>PowerShell</li>
+          <li class="stack__item">SQL</li>
+        </ul>
+      </div>
+      <div class="stack__group fade-up">
+        <h3 class="stack__title">Data and machine learning</h3>
+        <ul class="stack__list">
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/pandas/pandas-original.svg" alt="" width="20" height="20" loading="lazy" /></span>pandas</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/numpy/numpy-original.svg" alt="" width="20" height="20" loading="lazy" /></span>NumPy</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.simpleicons.org/scipy" alt="" width="20" height="20" loading="lazy" /></span>SciPy</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/scikitlearn/scikitlearn-original.svg" alt="" width="20" height="20" loading="lazy" /></span>scikit-learn</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/pytorch/pytorch-original.svg" alt="" width="20" height="20" loading="lazy" /></span>PyTorch</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.simpleicons.org/huggingface" alt="" width="20" height="20" loading="lazy" /></span>Hugging Face</li>
+          <li class="stack__item">LightGBM</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/matplotlib/matplotlib-original.svg" alt="" width="20" height="20" loading="lazy" /></span>Matplotlib</li>
+          <li class="stack__item">Seaborn</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/jupyter/jupyter-original.svg" alt="" width="20" height="20" loading="lazy" /></span>Jupyter</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.simpleicons.org/kaggle" alt="" width="20" height="20" loading="lazy" /></span>Kaggle</li>
+          <li class="stack__item">Tableau</li>
+          <li class="stack__item">Power BI</li>
+        </ul>
+      </div>
+      <div class="stack__group fade-up">
+        <h3 class="stack__title">Vision and AI</h3>
+        <ul class="stack__list">
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.simpleicons.org/mediapipe" alt="" width="20" height="20" loading="lazy" /></span>MediaPipe</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/opencv/opencv-original.svg" alt="" width="20" height="20" loading="lazy" /></span>OpenCV</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.simpleicons.org/googlegemini" alt="" width="20" height="20" loading="lazy" /></span>Gemini API</li>
+          <li class="stack__item">OpenAI API</li>
+          <li class="stack__item">Whisper</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.simpleicons.org/elevenlabs" alt="" width="20" height="20" loading="lazy" /></span>ElevenLabs</li>
+          <li class="stack__item">ChromaDB</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.simpleicons.org/ffmpeg" alt="" width="20" height="20" loading="lazy" /></span>FFmpeg</li>
+        </ul>
+      </div>
+      <div class="stack__group fade-up">
+        <h3 class="stack__title">Web</h3>
+        <ul class="stack__list">
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/react/react-original.svg" alt="" width="20" height="20" loading="lazy" /></span>React</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/nextjs/nextjs-original.svg" alt="" width="20" height="20" loading="lazy" /></span>Next.js</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/vitejs/vitejs-original.svg" alt="" width="20" height="20" loading="lazy" /></span>Vite</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/nodejs/nodejs-original.svg" alt="" width="20" height="20" loading="lazy" /></span>Node.js</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/express/express-original.svg" alt="" width="20" height="20" loading="lazy" /></span>Express</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/flask/flask-original.svg" alt="" width="20" height="20" loading="lazy" /></span>Flask</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/fastapi/fastapi-original.svg" alt="" width="20" height="20" loading="lazy" /></span>FastAPI</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/laravel/laravel-original.svg" alt="" width="20" height="20" loading="lazy" /></span>Laravel</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.simpleicons.org/telegram" alt="" width="20" height="20" loading="lazy" /></span>Telegram Bot API</li>
+        </ul>
+      </div>
+      <div class="stack__group fade-up">
+        <h3 class="stack__title">Cloud and tools</h3>
+        <ul class="stack__list">
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/supabase/supabase-original.svg" alt="" width="20" height="20" loading="lazy" /></span>Supabase</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.simpleicons.org/vercel" alt="" width="20" height="20" loading="lazy" /></span>Vercel</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="" width="20" height="20" loading="lazy" /></span>AWS</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/azure/azure-original.svg" alt="" width="20" height="20" loading="lazy" /></span>Azure</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/googlecloud/googlecloud-original.svg" alt="" width="20" height="20" loading="lazy" /></span>Google Cloud</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/git/git-original.svg" alt="" width="20" height="20" loading="lazy" /></span>Git</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/github/github-original.svg" alt="" width="20" height="20" loading="lazy" /></span>GitHub</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/linux/linux-original.svg" alt="" width="20" height="20" loading="lazy" /></span>Linux</li>
+          <li class="stack__item"><span class="stack__logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/pytest/pytest-original.svg" alt="" width="20" height="20" loading="lazy" /></span>pytest</li>
+        </ul>
       </div>
     </section>
 
