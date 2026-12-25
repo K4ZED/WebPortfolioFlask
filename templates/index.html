@@ -999,6 +999,7 @@
     .stack__item:not(:has(img)) { padding-left: 0.875rem; }
     .stack__logo { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 0.25rem; background: var(--foreground); }
     .stack__logo img { width: 1.25rem; height: 1.25rem; object-fit: contain; }
+      .featured__shot { display: block; width: 100%; height: auto; margin-top: 1.5rem; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); }
   </style>
 {% endraw %}
   <noscript>
@@ -1172,6 +1173,7 @@
             <h2 class="heading heading--grow">Layakin turns bank statements into credit-ready books.</h2>
             <p class="story__body">My best project, from the first idea to the last line of code. Small businesses already have months of sales sitting in their bank statements, but banks ask for financial statements they don&#x27;t have. Layakin builds those statements for them in minutes, with no daily bookkeeping.</p>
             <p class="story__body featured__links"><a class="venture__tag" href="https://layakin.vercel.app/" target="_blank" rel="noreferrer noopener">Try it live ↗</a><a class="venture__tag" href="https://github.com/K4ZED/Layakin" target="_blank" rel="noreferrer noopener">View the code on GitHub ↗</a></p>
+            <img class="featured__shot" src="{{ url_for('static', filename='img/projects/layakin.png') }}" alt="Layakin landing page" width="1280" height="800" loading="lazy" />
           </div>
           <ul class="story__right">
             <li class="principle">
@@ -1222,7 +1224,8 @@
           <div class="story__left">
             <h2 class="heading heading--grow">BISINDO turns hand signs into text, live in the browser.</h2>
             <p class="story__body">A camera reads the fingerspelling alphabet of BISINDO (Indonesian Sign Language) and types each letter as you hold the sign. It is meant for hearing people who want to start learning the alphabet and see right away whether a sign is right. I measured it on people the model never saw in training, not on a random split.</p>
-            <p class="story__body featured__links"><a class="venture__tag" href="{{ url_for('bisindo') }}" target="_blank" rel="noreferrer noopener">Try the live demo ↗</a><span class="venture__tag venture__tag--muted">Code: not public yet</span></p>
+            <p class="story__body featured__links"><a class="venture__tag" href="https://bisindo-fingerspelling.vercel.app" target="_blank" rel="noreferrer noopener">Try the live demo ↗</a><a class="venture__tag" href="https://github.com/K4ZED/bisindo-fingerspelling" target="_blank" rel="noreferrer noopener">View the code on GitHub ↗</a></p>
+            <img class="featured__shot" src="{{ url_for('static', filename='img/projects/bisindo.png') }}" alt="BISINDO fingerspelling demo, before the camera is on" width="1280" height="800" loading="lazy" />
           </div>
           <ul class="story__right">
             <li class="principle">
@@ -1324,7 +1327,8 @@
           <div class="story__left">
             <h2 class="heading heading--grow">Can AI tell why a cat is meowing? A little.</h2>
             <p class="story__body">Record a meow and the app guesses the situation: asking for food, being brushed, or alone in an unfamiliar place. The more useful result is how far that guess can be trusted, so I measured it on cats the model had never heard.</p>
-            <p class="story__body featured__links"><span class="venture__tag venture__tag--muted">Demo and code: not online yet</span></p>
+            <p class="story__body featured__links"><a class="venture__tag" href="https://meong-translator.vercel.app" target="_blank" rel="noreferrer noopener">Try the live demo ↗</a><a class="venture__tag" href="https://github.com/K4ZED/Meong" target="_blank" rel="noreferrer noopener">View the code on GitHub ↗</a></p>
+            <img class="featured__shot" src="{{ url_for('static', filename='img/projects/meong.png') }}" alt="Cat meow translator demo" width="1280" height="800" loading="lazy" />
           </div>
           <ul class="story__right">
             <li class="principle">
@@ -1376,7 +1380,8 @@
           <div class="story__left">
             <h2 class="heading heading--grow">Heart rate from a face video, with no sensor.</h2>
             <p class="story__body">A camera reads the tiny color changes that each heartbeat causes in the skin of the face and turns them into beats per minute. I compared it with a finger oximeter on recorded videos to see how close it gets and when it fails.</p>
-            <p class="story__body featured__links"><span class="venture__tag venture__tag--muted">Demo and code: not online yet</span></p>
+            <p class="story__body featured__links"><span class="venture__tag venture__tag--muted">Demo: not online yet</span><a class="venture__tag" href="https://github.com/K4ZED/heart-rate-face-video" target="_blank" rel="noreferrer noopener">View the code on GitHub ↗</a></p>
+            <img class="featured__shot" src="{{ url_for('static', filename='img/projects/detak.png') }}" alt="Heart rate from face video demo, before the camera is on" width="1280" height="800" loading="lazy" />
           </div>
           <ul class="story__right">
             <li class="principle">
@@ -1914,6 +1919,19 @@
               <span class="voice-btn__main">
                 <span class="voice-btn__name">Cardinal</span>
                 <span class="voice-btn__role">Fashion &amp; Apparel</span>
+              </span>
+              <span class="voice-btn__rule" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <button class="voice-btn" type="button" aria-pressed="false"
+              data-text="A body fat calculator I built, now used at the gym."
+              data-name="Weave Gym" data-sector="Gym &amp; Fitness"
+              data-logo="{{ url_for('static', filename='img/Weave Gym.png') }}">
+              <span class="voice-btn__idx">04</span>
+              <span class="voice-btn__main">
+                <span class="voice-btn__name">Weave Gym</span>
+                <span class="voice-btn__role">Gym &amp; Fitness</span>
               </span>
               <span class="voice-btn__rule" aria-hidden="true"></span>
             </button>
